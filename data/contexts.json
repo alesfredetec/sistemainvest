@@ -1,0 +1,24 @@
+{
+  "contexts": [
+    {
+      "id": "financial",
+      "name": "Sistema Financiero",
+      "description": "Funcionalidades de pagos, transacciones, compliance"
+    },
+    {
+      "id": "integration", 
+      "name": "Integración",
+      "description": "APIs, servicios externos, middleware"
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend/UI",
+      "description": "Interfaces de usuario, UX, responsive"
+    },
+    {
+      "id": "backend",
+      "name": "Backend/API", 
+      "description": "Servicios, lógica de negocio, datos"
+    }
+  ]
+}

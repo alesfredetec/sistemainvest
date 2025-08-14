@@ -1,0 +1,40 @@
+{
+  "roles": [
+    {
+      "id": "product-owner",
+      "name": "Product Owner",
+      "description": "Responsable de definir valor de negocio",
+      "color": "#0d6efd"
+    },
+    {
+      "id": "scrum-master",
+      "name": "Scrum Master", 
+      "description": "Facilitador del proceso ágil",
+      "color": "#6f42c1"
+    },
+    {
+      "id": "tech-lead",
+      "name": "Tech Lead",
+      "description": "Líder técnico del equipo",
+      "color": "#dc3545"
+    },
+    {
+      "id": "developer",
+      "name": "Developer",
+      "description": "Desarrollador del equipo", 
+      "color": "#198754"
+    },
+    {
+      "id": "analyst",
+      "name": "Business Analyst",
+      "description": "Analista funcional",
+      "color": "#fd7e14"
+    },
+    {
+      "id": "architect",
+      "name": "Software Architect", 
+      "description": "Arquitecto de software",
+      "color": "#20c997"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+    "evaluationTypes": {
+        "invest": {
+            "name": "Evaluación INVEST",
+            "description": "Evalúa la calidad de user stories usando los criterios INVEST",
+            "icon": "check-square",
+            "color": "#4f46e5",
+            "estimatedTime": "10-15 minutos",
+            "requiredFields": [
+                "userStory",
+                "evaluatorRole",
+                "context"
+            ],
+            "optionalFields": [
+                "acceptanceCriteria",
+                "businessValue",
+                "technicalNotes"
+            ]
+        },
+        "moscow": {
+            "name": "Priorización MoSCoW",
+            "description": "Clasifica requisitos por prioridad usando el método MoSCoW",
+            "icon": "sort-numeric-down",
+            "color": "#f59e0b",
+            "estimatedTime": "5-10 minutos",
+            "requiredFields": [
+                "requirement",
+                "evaluatorRole",
+                "context"
+            ],
+            "optionalFields": [
+                "businessJustification",
+                "riskAssessment"
+            ]
+        },
+        "complete": {
+            "name": "Evaluación Completa",
+            "description": "Combina INVEST y MoSCoW para una evaluación integral",
+            "icon": "clipboard-check",
+            "color": "#10b981",
+            "estimatedTime": "15-20 minutos",
+            "requiredFields": [
+                "userStory",
+                "evaluatorRole",
+                "context"
+            ],
+            "optionalFields": [
+                "acceptanceCriteria",
+                "businessValue",
+                "technicalNotes",
+                "riskAssessment"
+            ]
+        }
+    },
+    "evaluationFlow": {
+        "invest": [
+            {
+                "step": 1,
+                "name": "Información Básica",
+                "description": "Captura información general de la user story",
+                "fields": [
+                    "userStory",
+                    "evaluatorRole",
+                    "context",
+                    "acceptanceCriteria"
+                ],
+                "validation": [
+                    "userStory.required",
+                    "evaluatorRole.required",
+                    "context.required"
+                ]
+            },
+            {
+                "step": 2,
+                "name": "Evaluación INVEST",
+                "description": "Evalúa cada criterio INVEST con preguntas contextuales",
+                "fields": [
+                    "independent",
+                    "negotiable",
+                    "valuable",
+                    "estimable",
+                    "small",
+                    "testable"
+                ],
+                "validation": [
+                    "all.required"
+                ]
+            },
+            {
+                "step": 3,
+                "name": "Resultados y Recomendaciones",
+                "description": "Muestra score calculado y recomendaciones específicas",
+                "fields": [
+                    "results",
+                    "recommendations",
+                    "nextSteps"
+                ],
+                "validation": []
+            }
+        ],
+        "moscow": [
+            {
+                "step": 1,
+                "name": "Información del Requisito",
+                "description": "Captura información del requisito a clasificar",
+                "fields": [
+                    "requirement",
+                    "evaluatorRole",
+                    "context",
+                    "businessJustification"
+                ],
+                "validation": [
+                    "requirement.required",
+                    "evaluatorRole.required",
+                    "context.required"
+                ]
+            },
+            {
+                "step": 2,
+                "name": "Clasificación MoSCoW",
+                "description": "Responde preguntas para determinar la categoría MoSCoW",
+                "fields": [
+                    "mustQuestions",
+                    "shouldQuestions",
+                    "couldQuestions",
+                    "wontQuestions"
+                ],
+                "validation": [
+                    "atLeastOneCategory.required"
+                ]
+            },
+            {
+                "step": 3,
+                "name": "Clasificación y Justificación",
+                "description": "Muestra clasificación sugerida y permite ajustes",
+                "fields": [
+                    "classification",
+                    "confidence",
+                    "reasoning",
+                    "finalClassification"
+                ],
+                "validation": [
+                    "finalClassification.required"
+                ]
+            }
+        ],
+        "complete": [
+            {
+                "step": 1,
+                "name": "Información Básica",
+                "description": "Captura información completa del requisito",
+                "fields": [
+                    "userStory",
+                    "evaluatorRole",
+                    "context",
+                    "acceptanceCriteria",
+                    "businessValue"
+                ],
+                "validation": [
+                    "userStory.required",
+                    "evaluatorRole.required",
+                    "context.required"
+                ]
+            },
+            {
+                "step": 2,
+                "name": "Evaluación INVEST",
+                "description": "Evalúa calidad técnica con criterios INVEST",
+                "fields": [
+                    "independent",
+                    "negotiable",
+                    "valuable",
+                    "estimable",
+                    "small",
+                    "testable"
+                ],
+                "validation": [
+                    "all.required"
+                ]
+            },
+            {
+                "step": 3,
+                "name": "Clasificación MoSCoW",
+                "description": "Determina prioridad de negocio con MoSCoW",
+                "fields": [
+                    "mustQuestions",
+                    "shouldQuestions",
+                    "couldQuestions",
+                    "wontQuestions"
+                ],
+                "validation": [
+                    "atLeastOneCategory.required"
+                ]
+            },
+            {
+                "step": 4,
+                "name": "Análisis Integral",
+                "description": "Combina resultados y detecta inconsistencias",
+                "fields": [
+                    "investResults",
+                    "moscowResults",
+                    "inconsistencies",
+                    "overallRecommendations"
+                ],
+                "validation": []
+            }
+        ]
+    },
+    "validationRules": {
+        "userStory": {
+            "required": true,
+            "minLength": 20,
+            "maxLength": 500,
+            "pattern": ".*[Cc]omo.*quiero.*para.*",
+            "errorMessage": "La user story debe seguir el formato 'Como [rol], quiero [funcionalidad], para [beneficio]'"
+        },
+        "requirement": {
+            "required": true,
+            "minLength": 10,
+            "maxLength": 300,
+            "errorMessage": "El requisito debe tener entre 10 y 300 caracteres"
+        },
+        "acceptanceCriteria": {
+            "required": false,
+            "minLength": 10,
+            "maxLength": 1000,
+            "errorMessage": "Los criterios de aceptación deben tener entre 10 y 1000 caracteres"
+        },
+        "evaluatorRole": {
+            "required": true,
+            "allowedValues": [
+                "product-owner",
+                "tech-lead",
+                "developer",
+                "architect",
+                "analyst",
+                "scrum-master"
+            ],
+            "errorMessage": "Debe seleccionar un rol válido"
+        },
+        "context": {
+            "required": true,
+            "allowedValues": [
+                "financial",
+                "integration",
+                "frontend",
+                "backend"
+            ],
+            "errorMessage": "Debe seleccionar un contexto válido"
+        }
+    },
+    "scoringConfiguration": {
+        "invest": {
+            "totalMaxScore": 18,
+            "criteriaCount": 6,
+            "weightingEnabled": true,
+            "contextualWeighting": true,
+            "roleBasedWeighting": true,
+            "thresholdCalculation": "percentage"
+        },
+        "moscow": {
+            "categories": 4,
+            "confidenceThreshold": 0.6,
+            "distributionValidation": true,
+            "targetDistribution": {
+                "must": 60,
+                "should": 30,
+                "could": 10,
+                "wont": 0
+            }
+        }
+    },
+    "reportingConfiguration": {
+        "charts": {
+            "invest": [
+                "radar",
+                "bar",
+                "trend"
+            ],
+            "moscow": [
+                "pie",
+                "distribution",
+                "timeline"
+            ],
+            "complete": [
+                "combined",
+                "comparison",
+                "dashboard"
+            ]
+        },
+        "exports": {
+            "formats": [
+                "pdf",
+                "excel",
+                "json",
+                "csv"
+            ],
+            "templates": [
+                "summary",
+                "detailed",
+                "executive",
+                "technical"
+            ]
+        },
+        "metrics": {
+            "invest": [
+                "averageScore",
+                "criteriaBreakdown",
+                "trendAnalysis",
+                "roleComparison"
+            ],
+            "moscow": [
+                "distribution",
+                "confidenceLevel",
+                "categoryTrends",
+                "contextAnalysis"
+            ],
+            "overall": [
+                "readinessScore",
+                "qualityTrend",
+                "teamPerformance",
+                "processEfficiency"
+            ]
+        }
+    },
+    "userExperience": {
+        "progressIndicators": true,
+        "contextualHelp": true,
+        "autoSave": true,
+        "offlineSupport": true,
+        "responsiveDesign": true,
+        "accessibility": {
+            "screenReader": true,
+            "keyboardNavigation": true,
+            "highContrast": true,
+            "fontSize": "adjustable"
+        }
+    },
+    "integrationSettings": {
+        "dataExport": {
+            "jira": {
+                "enabled": true,
+                "fieldMapping": {
+                    "userStory": "summary",
+                    "acceptanceCriteria": "description",
+                    "investScore": "customfield_invest_score",
+                    "moscowCategory": "priority"
+                }
+            },
+            "azureDevOps": {
+                "enabled": true,
+                "fieldMapping": {
+                    "userStory": "System.Title",
+                    "acceptanceCriteria": "System.Description",
+                    "investScore": "Custom.InvestScore",
+                    "moscowCategory": "Microsoft.VSTS.Common.Priority"
+                }
+            }
+        },
+        "webhooks": {
+            "enabled": false,
+            "endpoints": [],
+            "events": [
+                "evaluationCompleted",
+                "scoreThresholdReached",
+                "inconsistencyDetected"
+            ]
+        }
+    },
+    "advancedFeatures": {
+        "aiRecommendations": {
+            "enabled": false,
+            "confidence": 0.7,
+            "learningMode": true
+        },
+        "teamAnalytics": {
+            "enabled": true,
+            "anonymization": true,
+            "retentionDays": 90
+        },
+        "processOptimization": {
+            "enabled": true,
+            "suggestionEngine": true,
+            "benchmarking": true
+        }
+    }
+}

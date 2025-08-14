@@ -1,0 +1,503 @@
+<!-- Dashboard Principal -->
+<div class="dashboard-container">
+    <!-- Header del Dashboard -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-icon">
+                <i class="bi bi-house-fill"></i>
+            </div>
+            <div class="page-info">
+                <h1 class="page-title">Dashboard Principal</h1>
+                <p class="page-subtitle">Sistema de Evaluación INVEST + MoSCoW para Sistemas Financieros</p>
+            </div>
+        </div>
+        <div class="page-progress">
+            <div class="progress-info">
+                <span class="progress-label">Evaluaciones Completadas</span>
+                <span class="progress-percentage" id="completion-rate">0%</span>
+            </div>
+            <div class="progress-modern">
+                <div class="progress-bar" id="completion-bar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Métricas Rápidas -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="metric-icon text-primary">
+                        <i class="bi bi-clipboard-check fs-1"></i>
+                    </div>
+                    <h3 class="metric-value" id="total-evaluations">0</h3>
+                    <p class="metric-label">Evaluaciones Totales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="metric-icon text-success">
+                        <i class="bi bi-check-circle fs-1"></i>
+                    </div>
+                    <h3 class="metric-value" id="ready-stories">0</h3>
+                    <p class="metric-label">Stories Listas</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="metric-icon text-warning">
+                        <i class="bi bi-exclamation-triangle fs-1"></i>
+                    </div>
+                    <h3 class="metric-value" id="must-have-count">0</h3>
+                    <p class="metric-label">MUST Have</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="metric-icon text-info">
+                        <i class="bi bi-speedometer2 fs-1"></i>
+                    </div>
+                    <h3 class="metric-value" id="avg-invest-score">0</h3>
+                    <p class="metric-label">Score INVEST Promedio</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Opciones de Evaluación -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="section-title mb-3">Tipos de Evaluación</h2>
+        </div>
+        
+        <!-- Evaluación Integrada (Nueva y Destacada) -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100 featured-card" data-route="/integrated">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <h5 class="card-title text-center">Evaluación Integrada</h5>
+                    <p class="card-text text-center">
+                        Análisis completo combinando INVEST + MoSCoW con guías específicas para sistemas financieros
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Wizard paso a paso</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Detección de inconsistencias</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Recomendaciones automáticas</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Checklists por rol</span>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <span class="badge bg-primary">Recomendado</span>
+                        <span class="badge bg-success">Nuevo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Evaluación INVEST -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100" data-route="/invest">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-check-square"></i>
+                    </div>
+                    <h5 class="card-title text-center">Evaluación INVEST</h5>
+                    <p class="card-text text-center">
+                        Evalúa la calidad de user stories usando los criterios INVEST
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-primary"></i>
+                            <span>6 criterios INVEST</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-primary"></i>
+                            <span>Scoring contextual</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-primary"></i>
+                            <span>Ayuda por rol</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Priorización MoSCoW -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100" data-route="/moscow">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-sort-numeric-down"></i>
+                    </div>
+                    <h5 class="card-title text-center">Priorización MoSCoW</h5>
+                    <p class="card-text text-center">
+                        Clasifica requisitos por prioridad usando el método MoSCoW
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-warning"></i>
+                            <span>4 categorías MoSCoW</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-warning"></i>
+                            <span>Balance 60/30/10</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-warning"></i>
+                            <span>Validación automática</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reportes y Analytics -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100" data-route="/reports">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                    <h5 class="card-title text-center">Reportes</h5>
+                    <p class="card-text text-center">
+                        Visualiza estadísticas y tendencias de tus evaluaciones
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-info"></i>
+                            <span>Gráficos interactivos</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-info"></i>
+                            <span>Exportar datos</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-info"></i>
+                            <span>Análisis de tendencias</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Checklist Financiero -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100" data-route="/financial-checklist">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-bank"></i>
+                    </div>
+                    <h5 class="card-title text-center">Checklist Financiero</h5>
+                    <p class="card-text text-center">
+                        Checklist específico para sistemas financieros con scoring detallado
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <span>PCI DSS compliance</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <span>Normativas BCRA</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <span>Scoring por puntos</span>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <span class="badge bg-warning">Especializado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Configuración -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="evaluation-card card h-100" data-route="/settings">
+                <div class="card-body">
+                    <div class="fs-1 text-center">
+                        <i class="bi bi-gear"></i>
+                    </div>
+                    <h5 class="card-title text-center">Configuración</h5>
+                    <p class="card-text text-center">
+                        Personaliza criterios, pesos y configuraciones del sistema
+                    </p>
+                    <div class="card-features">
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-secondary"></i>
+                            <span>Pesos por contexto</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-secondary"></i>
+                            <span>Umbrales personalizados</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="bi bi-check-circle text-secondary"></i>
+                            <span>Exportar/Importar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evaluaciones Recientes -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Evaluaciones Recientes
+                    </h5>
+                    <button class="btn btn-outline-primary btn-sm" id="view-all-evaluations">
+                        Ver Todas
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="recent-evaluations">
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-1"></i>
+                            <p class="mt-2">No hay evaluaciones recientes</p>
+                            <button class="btn btn-primary" data-route="/integrated">
+                                Crear Primera Evaluación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <!-- Distribución MoSCoW -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-pie-chart me-2"></i>
+                        Distribución MoSCoW
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="moscow-distribution-chart"></canvas>
+                    </div>
+                    <div class="moscow-legend mt-2">
+                        <div class="legend-item">
+                            <span class="legend-color must-color"></span>
+                            <span>MUST: <span id="must-percentage">0%</span></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color should-color"></span>
+                            <span>SHOULD: <span id="should-percentage">0%</span></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color could-color"></span>
+                            <span>COULD: <span id="could-percentage">0%</span></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color wont-color"></span>
+                            <span>WON'T: <span id="wont-percentage">0%</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score INVEST Promedio -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Score INVEST Promedio
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="invest-score-summary">
+                        <div class="score-circle">
+                            <div class="score-value" id="avg-score-display">0</div>
+                            <div class="score-max">/ 18</div>
+                        </div>
+                        <div class="score-breakdown mt-3">
+                            <div class="criterion-mini" data-criterion="independent">
+                                <span class="criterion-name">I</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                            <div class="criterion-mini" data-criterion="negotiable">
+                                <span class="criterion-name">N</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                            <div class="criterion-mini" data-criterion="valuable">
+                                <span class="criterion-name">V</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                            <div class="criterion-mini" data-criterion="estimable">
+                                <span class="criterion-name">E</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                            <div class="criterion-mini" data-criterion="small">
+                                <span class="criterion-name">S</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                            <div class="criterion-mini" data-criterion="testable">
+                                <span class="criterion-name">T</span>
+                                <span class="criterion-score">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guía Rápida -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        Guía Rápida de Uso
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="guide-step">
+                                <div class="step-number">1</div>
+                                <h6>Comienza</h6>
+                                <p>Usa la <strong>Evaluación Integrada</strong> para un análisis completo paso a paso.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="guide-step">
+                                <div class="step-number">2</div>
+                                <h6>Prioriza</h6>
+                                <p>Clasifica requisitos con <strong>MoSCoW</strong> manteniendo balance 60/30/10.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="guide-step">
+                                <div class="step-number">3</div>
+                                <h6>Evalúa</h6>
+                                <p>Valida calidad con <strong>INVEST</strong> buscando score ≥12 puntos.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="guide-step">
+                                <div class="step-number">4</div>
+                                <h6>Analiza</h6>
+                                <p>Revisa <strong>inconsistencias</strong> y aplica recomendaciones automáticas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button class="btn btn-primary btn-lg" data-route="/integrated">
+                            <i class="bi bi-play-circle me-2"></i>
+                            Comenzar Evaluación Integrada
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg ms-2" data-bs-toggle="modal" data-bs-target="#help-modal">
+                            <i class="bi bi-question-circle me-2"></i>
+                            Ver Documentación
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Ayuda -->
+<div class="modal fade" id="help-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-book me-2"></i>
+                    Documentación del Sistema
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Framework INVEST</h6>
+                        <ul>
+                            <li><strong>Independent:</strong> Sin dependencias críticas</li>
+                            <li><strong>Negotiable:</strong> Flexible en implementación</li>
+                            <li><strong>Valuable:</strong> Valor claro de negocio</li>
+                            <li><strong>Estimable:</strong> Esfuerzo calculable</li>
+                            <li><strong>Small:</strong> Completable en sprint</li>
+                            <li><strong>Testable:</strong> Criterios medibles</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Método MoSCoW</h6>
+                        <ul>
+                            <li><strong>MUST Have:</strong> Crítico para el sistema</li>
+                            <li><strong>SHOULD Have:</strong> Importante con workaround</li>
+                            <li><strong>COULD Have:</strong> Deseable pero no crítico</li>
+                            <li><strong>WON'T Have:</strong> Fuera del alcance actual</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h6>Mejores Prácticas</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6 class="text-primary">Para Product Owners</h6>
+                        <ul class="small">
+                            <li>Enfócate en valor de negocio</li>
+                            <li>Define criterios claros</li>
+                            <li>Mantén balance MoSCoW</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-success">Para Tech Leads</h6>
+                        <ul class="small">
+                            <li>Evalúa factibilidad técnica</li>
+                            <li>Identifica dependencias</li>
+                            <li>Estima con el equipo</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-warning">Para Desarrolladores</h6>
+                        <ul class="small">
+                            <li>Valida estimabilidad</li>
+                            <li>Confirma testeabilidad</li>
+                            <li>Sugiere divisiones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" data-route="/integrated">
+                    Comenzar Evaluación
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

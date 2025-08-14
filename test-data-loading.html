@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Carga de Datos JSON</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        .json-preview {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+        .test-result {
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+        .test-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <h1 class="mb-4">
+            <i class="bi bi-database me-2"></i>
+            Test de Carga de Datos JSON
+        </h1>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Estado de Carga de Archivos</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="loading-status">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                                <p class="mt-2">Cargando archivos JSON...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" id="data-preview" style="display: none;">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">INVEST Criteria</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="json-preview" id="invest-preview"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">MoSCoW Categories</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="json-preview" id="moscow-preview"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Questions</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="json-preview" id="questions-preview"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Help Content</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="json-preview" id="help-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Test de Funcionalidades</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary me-2" onclick="testContextualQuestions()">
+                            Test Preguntas Contextuales
+                        </button>
+                        <button class="btn btn-success me-2" onclick="testScoring()">
+                            Test Scoring
+                        </button>
+                        <button class="btn btn-info" onclick="testHelpContent()">
+                            Test Contenido de Ayuda
+                        </button>
+                        
+                        <div id="test-results" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { DataManager } from './js/data-manager.js';
+        import { EvaluationEngine } from './js/evaluation-engine.js';
+        
+        let dataManager, evaluationEngine;
+        
+        async function initializeTest() {
+            try {
+                dataManager = new DataManager();
+                await dataManager.loadConfigurations();
+                evaluationEngine = new EvaluationEngine(dataManager);
+                
+                displayLoadingResults();
+                displayDataPreviews();
+                
+            } catch (error) {
+                console.error('Error initializing test:', error);
+                document.getElementById('loading-status').innerHTML = `
+                    <div class="test-result test-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        function displayLoadingResults() {
+            const statusContainer = document.getElementById('loading-status');
+            const configs = ['invest', 'moscow', 'roles', 'contexts', 'questions', 'help', 'scoringOptions'];
+            
+            let html = '<h6>Resultados de Carga:</h6>';
+            
+            configs.forEach(config => {
+                const data = dataManager.config[config];
+                const isLoaded = data && Object.keys(data).length > 0;
+                
+                html += `
+                    <div class="test-result ${isLoaded ? 'test-success' : 'test-error'}">
+                        <i class="bi bi-${isLoaded ? 'check-circle' : 'x-circle'} me-2"></i>
+                        <strong>${config}:</strong> ${isLoaded ? 'Cargado correctamente' : 'Error al cargar'}
+                        ${isLoaded ? `(${Object.keys(data).length} propiedades)` : ''}
+                    </div>
+                `;
+            });
+            
+            statusContainer.innerHTML = html;
+            document.getElementById('data-preview').style.display = 'block';
+        }
+        
+        function displayDataPreviews() {
+            // INVEST Criteria
+            document.getElementById('invest-preview').textContent = 
+                JSON.stringify(dataManager.config.invest?.criteria || {}, null, 2);
+            
+            // MoSCoW Categories
+            document.getElementById('moscow-preview').textContent = 
+                JSON.stringify(dataManager.config.moscow?.categories || {}, null, 2);
+            
+            // Questions (first criterion only for brevity)
+            const questions = dataManager.config.questions?.investQuestions?.independent || {};
+            document.getElementById('questions-preview').textContent = 
+                JSON.stringify(questions, null, 2);
+            
+            // Help Content (first criterion only)
+            const help = dataManager.config.help?.investHelp?.independent || {};
+            document.getElementById('help-preview').textContent = 
+                JSON.stringify(help, null, 2);
+        }
+        
+        window.testContextualQuestions = function() {
+            const resultsContainer = document.getElementById('test-results');
+            let html = '<h6>Test de Preguntas Contextuales:</h6>';
+            
+            try {
+                const questions = dataManager.getQuestions('invest', 'independent');
+                html += `
+                    <div class="test-result test-success">
+                        <strong>Preguntas para 'independent':</strong> ${JSON.stringify(questions, null, 2)}
+                    </div>
+                `;
+                
+                // Test role-specific questions
+                const roleQuestions = questions['product-owner'] || [];
+                html += `
+                    <div class="test-result test-success">
+                        <strong>Preguntas para Product Owner:</strong> ${roleQuestions.length} preguntas encontradas
+                    </div>
+                `;
+                
+            } catch (error) {
+                html += `
+                    <div class="test-result test-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+            }
+            
+            resultsContainer.innerHTML = html;
+        };
+        
+        window.testScoring = function() {
+            const resultsContainer = document.getElementById('test-results');
+            let html = '<h6>Test de Scoring:</h6>';
+            
+            try {
+                const responses = {
+                    independent: 3,
+                    negotiable: 2,
+                    valuable: 3,
+                    estimable: 2,
+                    small: 1,
+                    testable: 3
+                };
+                
+                const result = evaluationEngine.calculateINVESTScore(responses, 'financial', 'product-owner');
+                
+                html += `
+                    <div class="test-result test-success">
+                        <strong>Score calculado:</strong> ${result.total} de ${result.maxPossible} (${result.percentage}%)
+                    </div>
+                    <div class="test-result test-success">
+                        <strong>Estado:</strong> ${result.status}
+                    </div>
+                `;
+                
+            } catch (error) {
+                html += `
+                    <div class="test-result test-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+            }
+            
+            resultsContainer.innerHTML = html;
+        };
+        
+        window.testHelpContent = function() {
+            const resultsContainer = document.getElementById('test-results');
+            let html = '<h6>Test de Contenido de Ayuda:</h6>';
+            
+            try {
+                const helpContent = dataManager.getHelpContent('independent', 'financial', 'product-owner');
+                
+                if (helpContent) {
+                    html += `
+                        <div class="test-result test-success">
+                            <strong>Ayuda encontrada:</strong> ${helpContent.title}
+                        </div>
+                        <div class="test-result test-success">
+                            <strong>Descripción:</strong> ${helpContent.description}
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="test-result test-error">
+                            <strong>Error:</strong> No se encontró contenido de ayuda
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                html += `
+                    <div class="test-result test-error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+            }
+            
+            resultsContainer.innerHTML = html;
+        };
+        
+        // Initialize test when page loads
+        document.addEventListener('DOMContentLoaded', initializeTest);
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "theme": {
+    "primary": "#4f46e5",
+    "primaryLight": "#818cf8",
+    "primaryDark": "#3730a3",
+    "secondary": "#64748b", 
+    "success": "#10b981",
+    "warning": "#f59e0b",
+    "danger": "#ef4444",
+    "info": "#06b6d4",
+    "bgPrimary": "#ffffff",
+    "bgSecondary": "#f8fafc",
+    "bgTertiary": "#f1f5f9",
+    "textPrimary": "#1e293b",
+    "textSecondary": "#64748b"
+  },
+  "navigation": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard", 
+      "icon": "house-fill",
+      "route": "/",
+      "description": "Vista general del sistema"
+    },
+    {
+      "id": "integrated",
+      "label": "Evaluación Integrada",
+      "icon": "clipboard-check",
+      "route": "/integrated",
+      "description": "Análisis completo INVEST + MoSCoW",
+      "featured": true,
+      "new": true
+    },
+    {
+      "id": "invest",
+      "label": "Solo INVEST",
+      "icon": "check-square", 
+      "route": "/invest",
+      "description": "Evaluación de calidad de user stories"
+    },
+    {
+      "id": "moscow",
+      "label": "Solo MoSCoW",
+      "icon": "sort-numeric-down",
+      "route": "/moscow",
+      "description": "Priorización de requisitos"
+    },
+    {
+      "id": "financial-checklist",
+      "label": "Checklist Financiero",
+      "icon": "bank",
+      "route": "/financial-checklist",
+      "description": "Checklist específico para sistemas financieros",
+      "specialized": true
+    },
+    {
+      "id": "reports", 
+      "label": "Reportes",
+      "icon": "bar-chart-fill",
+      "route": "/reports",
+      "description": "Analytics y visualizaciones"
+    },
+    {
+      "id": "settings",
+      "label": "Configuración",
+      "icon": "gear-fill",
+      "route": "/settings",
+      "description": "Personalizar criterios y pesos"
+    }
+  ],
+  "quickActions": [
+    {
+      "id": "new-integrated",
+      "label": "Nueva Evaluación",
+      "icon": "plus-circle",
+      "route": "/integrated",
+      "primary": true
+    },
+    {
+      "id": "view-reports",
+      "label": "Ver Reportes",
+      "icon": "graph-up",
+      "route": "/reports"
+    },
+    {
+      "id": "export-data",
+      "label": "Exportar Datos",
+      "icon": "download",
+      "action": "export"
+    }
+  ],
+  "dashboardWidgets": [
+    {
+      "id": "evaluation-types",
+      "title": "Tipos de Evaluación",
+      "type": "cards",
+      "size": "large",
+      "priority": 1
+    },
+    {
+      "id": "recent-evaluations",
+      "title": "Evaluaciones Recientes",
+      "type": "list",
+      "size": "medium",
+      "priority": 2
+    },
+    {
+      "id": "moscow-distribution",
+      "title": "Distribución MoSCoW",
+      "type": "chart",
+      "size": "small",
+      "priority": 3
+    },
+    {
+      "id": "invest-summary",
+      "title": "Resumen INVEST",
+      "type": "metrics",
+      "size": "small",
+      "priority": 4
+    },
+    {
+      "id": "quick-guide",
+      "title": "Guía Rápida",
+      "type": "guide",
+      "size": "large",
+      "priority": 5
+    }
+  ],
+  "features": {
+    "autoSave": true,
+    "offlineSupport": true,
+    "darkMode": false,
+    "notifications": true,
+    "analytics": true,
+    "export": true,
+    "import": true,
+    "collaboration": false,
+    "aiRecommendations": false
+  },
+  "limits": {
+    "maxEvaluationsPerSession": 50,
+    "maxStorageSize": "10MB",
+    "autoSaveInterval": 30000,
+    "sessionTimeout": 3600000
+  }
+}

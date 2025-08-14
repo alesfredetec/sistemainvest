@@ -1,0 +1,395 @@
+{
+  "integratedFramework": {
+    "evaluationMatrix": {
+      "mustHave_investReady": {
+        "priority": 1,
+        "action": "Análisis Inmediato",
+        "sla": "24-48 horas",
+        "description": "Crítico y bien definido - Implementar inmediatamente",
+        "investMinScore": 16,
+        "moscowCategory": "must"
+      },
+      "mustHave_investNeedsWork": {
+        "priority": 2,
+        "action": "Refinamiento Urgente", 
+        "sla": "48-72 horas",
+        "description": "Crítico pero mal definido - Refinar urgentemente",
+        "investMinScore": 12,
+        "moscowCategory": "must"
+      },
+      "shouldHave_investReady": {
+        "priority": 3,
+        "action": "Análisis Estándar",
+        "sla": "3-5 días",
+        "description": "Importante y bien definido - Proceso normal",
+        "investMinScore": 14,
+        "moscowCategory": "should"
+      },
+      "couldHave_investReady": {
+        "priority": 4,
+        "action": "Análisis Diferido",
+        "sla": "5-7 días", 
+        "description": "Deseable y definido - Cuando hay capacidad",
+        "investMinScore": 12,
+        "moscowCategory": "could"
+      },
+      "wontHave_any": {
+        "priority": 5,
+        "action": "Backlog Futuro",
+        "sla": "Revisión trimestral",
+        "description": "Fuera de alcance - Documentar para futuro",
+        "investMinScore": 0,
+        "moscowCategory": "wont"
+      }
+    },
+    "workflowSteps": [
+      {
+        "step": 1,
+        "name": "Descubrimiento",
+        "duration": "1-2 días",
+        "input": "Idea o necesidad de negocio",
+        "output": "Lista de requisitos crudos",
+        "activities": [
+          "Capturar contexto de negocio",
+          "Identificar stakeholders",
+          "Documentar restricciones",
+          "Mapear sistemas afectados"
+        ],
+        "deliverables": [
+          "Documento de requisitos inicial",
+          "Lista de stakeholders",
+          "Matriz de restricciones"
+        ]
+      },
+      {
+        "step": 2,
+        "name": "Priorización MoSCoW",
+        "duration": "1 día",
+        "input": "Lista de requisitos crudos",
+        "output": "Requisitos priorizados con justificación",
+        "activities": [
+          "Aplicar checklist MoSCoW",
+          "Validar con stakeholders",
+          "Calcular balance 60/30/10",
+          "Documentar decisiones"
+        ],
+        "deliverables": [
+          "Matriz MoSCoW completa",
+          "Justificaciones documentadas",
+          "Balance validado"
+        ]
+      },
+      {
+        "step": 3,
+        "name": "Creación User Stories",
+        "duration": "2-3 días",
+        "input": "Requisitos priorizados",
+        "output": "User Stories validadas con INVEST",
+        "activities": [
+          "Escribir stories formato estándar",
+          "Crear criterios de aceptación",
+          "Aplicar validación INVEST",
+          "Refinar hasta score >12"
+        ],
+        "deliverables": [
+          "User Stories completas",
+          "Criterios de aceptación",
+          "Scorecard INVEST"
+        ]
+      },
+      {
+        "step": 4,
+        "name": "Diseño Técnico",
+        "duration": "2-3 días",
+        "input": "User Stories validadas",
+        "output": "Diseño técnico y arquitectura",
+        "activities": [
+          "Diseñar arquitectura",
+          "Definir integraciones",
+          "Especificar seguridad",
+          "Planificar performance"
+        ],
+        "deliverables": [
+          "Documento de diseño técnico",
+          "Diagramas de arquitectura",
+          "Especificaciones de seguridad"
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Descomposición Tareas",
+        "duration": "1 día",
+        "input": "Diseño técnico aprobado",
+        "output": "Tareas técnicas para desarrollo",
+        "activities": [
+          "Dividir en tareas ≤8 horas",
+          "Asignar responsables",
+          "Estimar esfuerzo",
+          "Validar dependencias"
+        ],
+        "deliverables": [
+          "Lista de tareas técnicas",
+          "Estimaciones detalladas",
+          "Plan de asignaciones"
+        ]
+      },
+      {
+        "step": 6,
+        "name": "Validación Final",
+        "duration": "0.5 días",
+        "input": "Tareas descompuestas",
+        "output": "Backlog listo para sprint",
+        "activities": [
+          "Verificar completitud",
+          "Validar calidad",
+          "Confirmar preparación",
+          "Alinear comunicación"
+        ],
+        "deliverables": [
+          "Backlog sprint-ready",
+          "Checklist de validación",
+          "Plan de comunicación"
+        ]
+      }
+    ],
+    "qualityGates": {
+      "gate1_moscow": {
+        "criteria": [
+          "Todos los requisitos tienen categoría MoSCoW",
+          "Balance 60/30/10 respetado",
+          "MUST have son realmente críticos",
+          "Justificaciones documentadas"
+        ],
+        "exitCriteria": "100% requisitos categorizados"
+      },
+      "gate2_invest": {
+        "criteria": [
+          "Stories cumplen formato estándar",
+          "Score INVEST ≥12 puntos",
+          "Criterios de aceptación completos",
+          "Casos edge identificados"
+        ],
+        "exitCriteria": "90% stories con score ≥12"
+      },
+      "gate3_technical": {
+        "criteria": [
+          "Diseño técnico completo",
+          "Integraciones especificadas",
+          "Seguridad validada",
+          "Performance considerada"
+        ],
+        "exitCriteria": "Diseño aprobado por arquitecto"
+      },
+      "gate4_ready": {
+        "criteria": [
+          "Tareas ≤8 horas cada una",
+          "Estimaciones consensuadas",
+          "Dependencias resueltas",
+          "Equipo preparado"
+        ],
+        "exitCriteria": "Sprint planning exitoso"
+      }
+    },
+    "inconsistencyDetection": {
+      "highInvestLowPriority": {
+        "condition": "INVEST >80% AND MoSCoW = COULD",
+        "severity": "medium",
+        "message": "Alta calidad INVEST pero baja prioridad MoSCoW",
+        "action": "Revisar si la priorización es correcta"
+      },
+      "lowInvestHighPriority": {
+        "condition": "INVEST <60% AND MoSCoW = MUST",
+        "severity": "high", 
+        "message": "Baja calidad INVEST pero alta prioridad MoSCoW",
+        "action": "Mejorar calidad antes de implementar"
+      },
+      "mustHaveOverload": {
+        "condition": "MUST > 70% of total effort",
+        "severity": "high",
+        "message": "Demasiados requisitos MUST Have",
+        "action": "Reclasificar algunos como SHOULD"
+      },
+      "lowTestability": {
+        "condition": "Testable score < 2 AND MoSCoW = MUST",
+        "severity": "high",
+        "message": "Requisito crítico no testeable",
+        "action": "Mejorar criterios de aceptación"
+      }
+    },
+    "recommendationEngine": {
+      "investImprovement": {
+        "independent": [
+          "Eliminar dependencias críticas",
+          "Crear mocks para dependencias externas",
+          "Dividir en partes independientes",
+          "Usar feature flags para desacoplamiento"
+        ],
+        "negotiable": [
+          "Redefinir como objetivo flexible",
+          "Separar QUÉ del CÓMO",
+          "Aumentar flexibilidad en detalles",
+          "Permitir propuestas del equipo"
+        ],
+        "valuable": [
+          "Clarificar beneficios específicos",
+          "Definir métricas de éxito",
+          "Calcular ROI detallado",
+          "Validar con usuarios finales"
+        ],
+        "estimable": [
+          "Agregar más detalles técnicos",
+          "Crear spike de investigación",
+          "Dividir en partes más pequeñas",
+          "Consultar con expertos"
+        ],
+        "small": [
+          "Dividir en múltiples stories",
+          "Reducir alcance al MVP",
+          "Diferir casos edge",
+          "Implementar por fases"
+        ],
+        "testable": [
+          "Usar formato Given-When-Then",
+          "Definir métricas específicas",
+          "Crear casos de prueba",
+          "Eliminar criterios subjetivos"
+        ]
+      },
+      "moscowGuidance": {
+        "must": [
+          "Validar criticidad real",
+          "Confirmar que no hay workaround",
+          "Verificar impacto regulatorio",
+          "Asegurar que es core del negocio"
+        ],
+        "should": [
+          "Confirmar workaround aceptable",
+          "Validar mejora significativa",
+          "Evaluar impacto en eficiencia",
+          "Considerar diferimiento"
+        ],
+        "could": [
+          "Confirmar valor marginal",
+          "Evaluar esfuerzo vs beneficio",
+          "Considerar para próximo release",
+          "Validar nice-to-have"
+        ],
+        "wont": [
+          "Documentar para futuro",
+          "Comunicar exclusión",
+          "Evaluar en próxima iteración",
+          "Mantener en backlog futuro"
+        ]
+      }
+    },
+    "metrics": {
+      "processEfficiency": [
+        {
+          "name": "INVEST Compliance Rate",
+          "formula": "Stories >12 pts / Total stories",
+          "target": ">90%",
+          "frequency": "Sprint"
+        },
+        {
+          "name": "MoSCoW Balance Adherence", 
+          "formula": "Actual vs Target distribution",
+          "target": "±10% of 60/30/10",
+          "frequency": "Sprint"
+        },
+        {
+          "name": "Refinement Cycles",
+          "formula": "Avg iterations until ready",
+          "target": "<3 cycles",
+          "frequency": "Story"
+        },
+        {
+          "name": "Story Rejection Rate",
+          "formula": "Stories returned in sprint / Total",
+          "target": "<10%",
+          "frequency": "Sprint"
+        }
+      ],
+      "qualityIndicators": [
+        {
+          "name": "Defect Leakage",
+          "formula": "Bugs from ambiguous requirements",
+          "target": "<5%",
+          "frequency": "Release"
+        },
+        {
+          "name": "Estimation Accuracy",
+          "formula": "|Actual - Estimated| / Estimated",
+          "target": "<20%",
+          "frequency": "Sprint"
+        },
+        {
+          "name": "Scope Creep",
+          "formula": "Unplanned work / Total work",
+          "target": "<10%",
+          "frequency": "Sprint"
+        }
+      ]
+    }
+  },
+  "dashboardConfiguration": {
+    "widgets": [
+      {
+        "id": "evaluation-matrix",
+        "title": "Matriz de Evaluación INVEST + MoSCoW",
+        "type": "matrix",
+        "size": "large",
+        "data": "combined evaluation results"
+      },
+      {
+        "id": "moscow-distribution",
+        "title": "Distribución MoSCoW",
+        "type": "pie-chart",
+        "size": "medium",
+        "data": "moscow categories"
+      },
+      {
+        "id": "invest-radar",
+        "title": "Radar INVEST",
+        "type": "radar-chart", 
+        "size": "medium",
+        "data": "invest scores by criteria"
+      },
+      {
+        "id": "readiness-score",
+        "title": "Score de Preparación",
+        "type": "gauge",
+        "size": "small",
+        "data": "overall readiness percentage"
+      },
+      {
+        "id": "inconsistencies",
+        "title": "Inconsistencias Detectadas",
+        "type": "alert-list",
+        "size": "medium",
+        "data": "detected inconsistencies"
+      },
+      {
+        "id": "recommendations",
+        "title": "Recomendaciones",
+        "type": "action-list",
+        "size": "large",
+        "data": "generated recommendations"
+      }
+    ],
+    "layout": {
+      "desktop": [
+        ["evaluation-matrix", "evaluation-matrix"],
+        ["moscow-distribution", "invest-radar"],
+        ["readiness-score", "inconsistencies"],
+        ["recommendations", "recommendations"]
+      ],
+      "mobile": [
+        ["readiness-score"],
+        ["moscow-distribution"],
+        ["invest-radar"],
+        ["inconsistencies"],
+        ["recommendations"]
+      ]
+    }
+  }
+}

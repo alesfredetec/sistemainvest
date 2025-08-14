@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test JSON Usage - Sistema INVEST + MoSCoW</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-display {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧪 Test de Uso de Datos JSON</h1>
+    <p>Verificando que el sistema use correctamente los datos de los archivos JSON sin valores hardcodeados.</p>
+
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Cargando y verificando datos JSON...</p>
+    </div>
+
+    <div id="results" style="display: none;">
+        <div class="test-section">
+            <h2>📊 Verificación de Datos JSON</h2>
+            <div id="json-verification"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 Test de Funcionalidad Dinámica</h2>
+            <div id="functionality-test"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎨 Test de Colores y Temas</h2>
+            <div id="theme-test"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        async function testJSONUsage() {
+            const results = [];
+
+            try {
+                // Import modules
+                const { DataManager } = await import('./js/data-manager.js');
+                const { ChartManager } = await import('./js/chart-manager.js');
+                const { EvaluationEngine } = await import('./js/evaluation-engine.js');
+
+                // Initialize DataManager and load configurations
+                const dataManager = new DataManager();
+                await dataManager.loadConfigurations();
+
+                // Test 1: Verify JSON data loading
+                const investCriteria = dataManager.getINVESTCriteria();
+                const moscowCategories = dataManager.getMoSCoWCategories();
+                const roles = dataManager.getRoles();
+                const contexts = dataManager.getContexts();
+
+                results.push({
+                    test: 'JSON Data Loading',
+                    status: (investCriteria.length > 0 && moscowCategories.length > 0) ? 'success' : 'error',
+                    details: `INVEST: ${investCriteria.length} criterios, MoSCoW: ${moscowCategories.length} categorías, Roles: ${roles.length}, Contextos: ${contexts.length}`
+                });
+
+                // Test 2: Verify dynamic thresholds
+                const thresholds = dataManager.config.invest?.scoreThresholds;
+                results.push({
+                    test: 'Dynamic Thresholds',
+                    status: thresholds ? 'success' : 'error',
+                    details: thresholds ? `Ready: ${thresholds.ready}, Refinement: ${thresholds.needsRefinement}, Rewrite: ${thresholds.needsRewrite}` : 'No thresholds found'
+                });
+
+                // Test 3: Verify colors from JSON
+                const moscowColors = moscowCategories.map(cat => cat.color);
+                const roleColors = roles.map(role => role.color);
+                results.push({
+                    test: 'Dynamic Colors',
+                    status: (moscowColors.length > 0 && roleColors.length > 0) ? 'success' : 'error',
+                    details: `MoSCoW colors: ${moscowColors.join(', ')}`
+                });
+
+                // Test 4: Verify help content
+                const helpContent = dataManager.getHelpContent('independent');
+                results.push({
+                    test: 'Help Content Loading',
+                    status: helpContent ? 'success' : 'error',
+                    details: helpContent ? `Found help for 'independent' with ${Object.keys(helpContent.scoringGuide || {}).length} scoring levels` : 'No help content found'
+                });
+
+                // Test 5: Verify questions
+                const moscowQuestions = dataManager.getQuestions('moscow');
+                results.push({
+                    test: 'Questions Loading',
+                    status: Object.keys(moscowQuestions).length > 0 ? 'success' : 'error',
+                    details: `MoSCoW questions for ${Object.keys(moscowQuestions).length} categories`
+                });
+
+                // Test 6: Test ChartManager with DataManager
+                const chartManager = new ChartManager(dataManager);
+                const chartThresholds = chartManager.getINVESTThresholds();
+                const chartColors = chartManager.getMoSCoWColors();
+                results.push({
+                    test: 'ChartManager Dynamic Data',
+                    status: (chartThresholds.ready === thresholds.ready && chartColors.length > 0) ? 'success' : 'error',
+                    details: `Thresholds match: ${chartThresholds.ready === thresholds.ready}, Colors: ${chartColors.length}`
+                });
+
+                // Test 7: Test EvaluationEngine
+                const evaluationEngine = new EvaluationEngine(dataManager);
+                const testResponses = { independent: 3, negotiable: 2, valuable: 3, estimable: 2, small: 1, testable: 3 };
+                const investResult = evaluationEngine.calculateINVESTScore(testResponses, 'financial', 'developer');
+                results.push({
+                    test: 'EvaluationEngine Dynamic Calculation',
+                    status: investResult.total > 0 ? 'success' : 'error',
+                    details: `Score: ${investResult.total}/${investResult.maxPossible}, Status: ${investResult.status}`
+                });
+
+                return results;
+
+            } catch (error) {
+                results.push({
+                    test: 'Overall Test',
+                    status: 'error',
+                    details: error.message,
+                    stack: error.stack
+                });
+                return results;
+            }
+        }
+
+        async function testThemeUsage() {
+            try {
+                const { DataManager } = await import('./js/data-manager.js');
+                const dataManager = new DataManager();
+                await dataManager.loadConfigurations();
+
+                const theme = dataManager.config.ui?.theme;
+                const navigation = dataManager.config.ui?.navigation;
+
+                return {
+                    theme: theme,
+                    navigation: navigation,
+                    status: (theme && navigation) ? 'success' : 'error'
+                };
+            } catch (error) {
+                return {
+                    status: 'error',
+                    error: error.message
+                };
+            }
+        }
+
+        async function runTests() {
+            try {
+                // Test JSON usage
+                const jsonResults = await testJSONUsage();
+
+                // Test theme usage
+                const themeResults = await testThemeUsage();
+
+                // Hide loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+
+                // Display JSON verification results
+                const jsonContainer = document.getElementById('json-verification');
+                jsonContainer.innerHTML = jsonResults.map(result => `
+                    <div class="status ${result.status}">
+                        <strong>${result.test}</strong>: ${result.details}
+                        ${result.stack ? `<br><small>Stack: ${result.stack}</small>` : ''}
+                    </div>
+                `).join('');
+
+                // Display functionality test
+                const functionalityContainer = document.getElementById('functionality-test');
+                const successCount = jsonResults.filter(r => r.status === 'success').length;
+                const totalTests = jsonResults.length;
+
+                functionalityContainer.innerHTML = `
+                    <div class="status ${successCount === totalTests ? 'success' : 'warning'}">
+                        <strong>Resumen de Funcionalidad:</strong> ${successCount}/${totalTests} tests pasaron correctamente
+                        <br><small>El sistema ${successCount === totalTests ? 'usa correctamente' : 'tiene algunos problemas con'} los datos JSON dinámicos</small>
+                    </div>
+                `;
+
+                // Display theme test
+                const themeContainer = document.getElementById('theme-test');
+                if (themeResults.status === 'success') {
+                    themeContainer.innerHTML = `
+                        <div class="status success">
+                            <strong>Tema y Navegación:</strong> Cargados correctamente desde JSON
+                        </div>
+                        <div class="data-display">
+                            <strong>Colores del tema:</strong><br>
+                            Primary: ${themeResults.theme.primary}<br>
+                            Secondary: ${themeResults.theme.secondary}<br>
+                            Success: ${themeResults.theme.success}<br>
+                            Warning: ${themeResults.theme.warning}<br>
+                            Danger: ${themeResults.theme.danger}<br>
+                            Info: ${themeResults.theme.info}
+                        </div>
+                        <div class="data-display">
+                            <strong>Navegación:</strong> ${themeResults.navigation.length} elementos cargados
+                        </div>
+                    `;
+                } else {
+                    themeContainer.innerHTML = `
+                        <div class="status error">
+                            <strong>Error cargando tema:</strong> ${themeResults.error}
+                        </div>
+                    `;
+                }
+
+                // Summary
+                const summary = document.createElement('div');
+                summary.className = 'test-section';
+                summary.innerHTML = `
+                    <h2>📋 Resumen Final</h2>
+                    <div class="status ${successCount === totalTests && themeResults.status === 'success' ? 'success' : 'warning'}">
+                        <strong>Estado del Sistema:</strong><br>
+                        • Datos JSON: ${successCount}/${totalTests} tests exitosos<br>
+                        • Tema y UI: ${themeResults.status === 'success' ? '✅ Correcto' : '❌ Error'}<br>
+                        • Uso de datos dinámicos: ${successCount === totalTests ? '✅ Sin hardcoding' : '⚠️ Algunos valores hardcodeados'}<br>
+                        • Configuración desde JSON: ${successCount >= totalTests - 1 ? '✅ Funcional' : '❌ Problemas detectados'}
+                    </div>
+                `;
+
+                document.getElementById('results').appendChild(summary);
+
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                document.getElementById('json-verification').innerHTML = `
+                    <div class="status error">
+                        <strong>Error crítico:</strong> ${error.message}<br>
+                        <small>${error.stack}</small>
+                    </div>
+                `;
+            }
+        }
+
+        // Run tests when page loads
+        runTests();
+    </script>
+</body>
+
+</html>

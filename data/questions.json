@@ -1,0 +1,836 @@
+{
+  "investQuestions": {
+    "independent": {
+      "general": [
+        {
+          "id": "independent_general_1",
+          "text": "¿Puede implementarse sin esperar otras stories?",
+          "weight": 1.0,
+          "context": "all",
+          "critical": true
+        },
+        {
+          "id": "independent_general_2", 
+          "text": "¿Tiene todas las dependencias disponibles?",
+          "weight": 1.0,
+          "context": "all",
+          "critical": true
+        },
+        {
+          "id": "independent_general_3",
+          "text": "¿Puede testearse aisladamente?",
+          "weight": 1.0,
+          "context": "all",
+          "critical": true
+        },
+        {
+          "id": "independent_general_4",
+          "text": "¿El valor se entrega sin esperar otras stories?",
+          "weight": 1.0,
+          "context": "all",
+          "critical": true
+        }
+      ],
+      "product-owner": [
+        {
+          "id": "independent_po_1",
+          "text": "¿Los stakeholders pueden validar esta funcionalidad independientemente?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "independent_po_2",
+          "text": "¿El valor de negocio es claro sin depender de otras features?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "developer": [
+        {
+          "id": "independent_dev_1",
+          "text": "¿Las APIs necesarias están disponibles?",
+          "weight": 1.3,
+          "context": "integration"
+        },
+        {
+          "id": "independent_dev_2",
+          "text": "¿Los datos requeridos existen o se crean aquí?",
+          "weight": 1.2,
+          "context": "backend"
+        },
+        {
+          "id": "independent_dev_3",
+          "text": "¿Los componentes UI necesarios están disponibles?",
+          "weight": 1.2,
+          "context": "frontend"
+        },
+        {
+          "id": "independent_dev_4",
+          "text": "¿Las librerías y frameworks necesarios están aprobados?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "architect": [
+        {
+          "id": "independent_arch_1",
+          "text": "¿Impacta la arquitectura existente?",
+          "weight": 1.4,
+          "context": "all"
+        },
+        {
+          "id": "independent_arch_2",
+          "text": "¿Requiere cambios en otros servicios?",
+          "weight": 1.3,
+          "context": "integration"
+        },
+        {
+          "id": "independent_arch_3",
+          "text": "¿Introduce nuevas dependencias arquitecturales?",
+          "weight": 1.2,
+          "context": "all"
+        }
+      ],
+      "tech-lead": [
+        {
+          "id": "independent_tl_1",
+          "text": "¿El equipo puede trabajar en esto sin bloqueos?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "independent_tl_2",
+          "text": "¿Los environments de desarrollo están listos?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "scrum-master": [
+        {
+          "id": "independent_sm_1",
+          "text": "¿Puede demostrarse en el sprint review independientemente?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "independent_sm_2",
+          "text": "¿No bloquea el trabajo de otros miembros del equipo?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "analyst": [
+        {
+          "id": "independent_ba_1",
+          "text": "¿Los requisitos están completos sin depender de otros análisis?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "independent_ba_2",
+          "text": "¿Los procesos de negocio están definidos independientemente?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ]
+    },
+    "negotiable": {
+      "general": [
+        {
+          "id": "negotiable_general_1",
+          "text": "¿Define el QUÉ, no el CÓMO?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_general_2",
+          "text": "¿Permite diferentes aproximaciones técnicas?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_general_3",
+          "text": "¿Los criterios son de negocio, no técnicos?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "product-owner": [
+        {
+          "id": "negotiable_po_1",
+          "text": "¿Hay flexibilidad en la experiencia de usuario?",
+          "weight": 1.3,
+          "context": "frontend"
+        },
+        {
+          "id": "negotiable_po_2",
+          "text": "¿Los detalles de implementación pueden ajustarse según feedback?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_po_3",
+          "text": "¿El alcance puede refinarse durante el desarrollo?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "developer": [
+        {
+          "id": "negotiable_dev_1",
+          "text": "¿Puedo elegir la tecnología más apropiada?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_dev_2",
+          "text": "¿Los patrones de diseño son flexibles?",
+          "weight": 1.1,
+          "context": "backend"
+        },
+        {
+          "id": "negotiable_dev_3",
+          "text": "¿La estructura de datos puede optimizarse?",
+          "weight": 1.1,
+          "context": "backend"
+        }
+      ],
+      "architect": [
+        {
+          "id": "negotiable_arch_1",
+          "text": "¿Hay flexibilidad en los patrones arquitecturales?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_arch_2",
+          "text": "¿Puedo proponer alternativas técnicas?",
+          "weight": 1.2,
+          "context": "all"
+        }
+      ],
+      "tech-lead": [
+        {
+          "id": "negotiable_tl_1",
+          "text": "¿El equipo puede proponer mejores soluciones?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "negotiable_tl_2",
+          "text": "¿Los detalles técnicos pueden evolucionar?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ]
+    },
+    "valuable": {
+      "general": [
+        {
+          "id": "valuable_general_1",
+          "text": "¿Resuelve un problema real del usuario?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "valuable_general_2",
+          "text": "¿Genera valor medible para el negocio?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "valuable_general_3",
+          "text": "¿Los usuarios pagarían por esta funcionalidad?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "product-owner": [
+        {
+          "id": "valuable_po_1",
+          "text": "¿Está alineado con los OKRs del producto?",
+          "weight": 1.4,
+          "context": "all"
+        },
+        {
+          "id": "valuable_po_2",
+          "text": "¿Mejora métricas clave del negocio?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "valuable_po_3",
+          "text": "¿Los stakeholders lo consideran prioritario?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "valuable_po_4",
+          "text": "¿Hay evidencia de demanda del mercado?",
+          "weight": 1.2,
+          "context": "all"
+        }
+      ],
+      "analyst": [
+        {
+          "id": "valuable_ba_1",
+          "text": "¿Optimiza procesos de negocio existentes?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "valuable_ba_2",
+          "text": "¿Reduce costos operacionales?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "valuable_ba_3",
+          "text": "¿Mejora la experiencia del usuario final?",
+          "weight": 1.2,
+          "context": "frontend"
+        }
+      ],
+      "developer": [
+        {
+          "id": "valuable_dev_1",
+          "text": "¿Mejora la calidad técnica del sistema?",
+          "weight": 0.8,
+          "context": "all"
+        },
+        {
+          "id": "valuable_dev_2",
+          "text": "¿Facilita el mantenimiento futuro?",
+          "weight": 0.9,
+          "context": "all"
+        }
+      ]
+    },
+    "estimable": {
+      "general": [
+        {
+          "id": "estimable_general_1",
+          "text": "¿El alcance está claro y bien definido?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "estimable_general_2",
+          "text": "¿El equipo entiende los requisitos técnicos?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "estimable_general_3",
+          "text": "¿Existen referencias similares previas?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "developer": [
+        {
+          "id": "estimable_dev_1",
+          "text": "¿Conozco las tecnologías involucradas?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "estimable_dev_2",
+          "text": "¿Los casos edge están identificados?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "estimable_dev_3",
+          "text": "¿La complejidad técnica es clara?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "estimable_dev_4",
+          "text": "¿He implementado algo similar antes?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "tech-lead": [
+        {
+          "id": "estimable_tl_1",
+          "text": "¿El equipo tiene las habilidades necesarias?",
+          "weight": 1.4,
+          "context": "all"
+        },
+        {
+          "id": "estimable_tl_2",
+          "text": "¿Los riesgos técnicos están identificados?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "estimable_tl_3",
+          "text": "¿Puedo dividir el trabajo entre el equipo?",
+          "weight": 1.2,
+          "context": "all"
+        }
+      ],
+      "architect": [
+        {
+          "id": "estimable_arch_1",
+          "text": "¿El impacto arquitectural está cuantificado?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "estimable_arch_2",
+          "text": "¿Las integraciones necesarias están mapeadas?",
+          "weight": 1.2,
+          "context": "integration"
+        }
+      ],
+      "analyst": [
+        {
+          "id": "estimable_ba_1",
+          "text": "¿Los casos de uso están completamente definidos?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "estimable_ba_2",
+          "text": "¿Las reglas de negocio están documentadas?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ]
+    },
+    "small": {
+      "general": [
+        {
+          "id": "small_general_1",
+          "text": "¿Puede completarse en menos de una semana?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "small_general_2",
+          "text": "¿Una persona puede implementarla?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "small_general_3",
+          "text": "¿El testing cabe en el mismo sprint?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "developer": [
+        {
+          "id": "small_dev_1",
+          "text": "¿Puedo completarla en 3-5 días?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "small_dev_2",
+          "text": "¿No requiere refactoring mayor?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "small_dev_3",
+          "text": "¿Los cambios están localizados?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "scrum-master": [
+        {
+          "id": "small_sm_1",
+          "text": "¿Cabe cómodamente en un sprint?",
+          "weight": 1.4,
+          "context": "all"
+        },
+        {
+          "id": "small_sm_2",
+          "text": "¿Permite entrega incremental de valor?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "small_sm_3",
+          "text": "¿No monopoliza recursos del equipo?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "tech-lead": [
+        {
+          "id": "small_tl_1",
+          "text": "¿Puede paralelizarse con otras tareas?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "small_tl_2",
+          "text": "¿No requiere coordinación compleja?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ]
+    },
+    "testable": {
+      "general": [
+        {
+          "id": "testable_general_1",
+          "text": "¿Los criterios de aceptación son medibles?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "testable_general_2",
+          "text": "¿Se puede demostrar que funciona?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "testable_general_3",
+          "text": "¿QA puede crear casos de prueba específicos?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "developer": [
+        {
+          "id": "testable_dev_1",
+          "text": "¿Puedo escribir unit tests específicos?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "testable_dev_2",
+          "text": "¿Los casos edge son testeable?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "testable_dev_3",
+          "text": "¿Hay métricas objetivas de éxito?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "analyst": [
+        {
+          "id": "testable_ba_1",
+          "text": "¿Los criterios de aceptación usan formato Given-When-Then?",
+          "weight": 1.3,
+          "context": "all"
+        },
+        {
+          "id": "testable_ba_2",
+          "text": "¿Los escenarios de prueba están definidos?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "testable_ba_3",
+          "text": "¿Los datos de prueba están identificados?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ],
+      "product-owner": [
+        {
+          "id": "testable_po_1",
+          "text": "¿Puedo validar el resultado objetivamente?",
+          "weight": 1.2,
+          "context": "all"
+        },
+        {
+          "id": "testable_po_2",
+          "text": "¿Los stakeholders pueden verificar el cumplimiento?",
+          "weight": 1.1,
+          "context": "all"
+        }
+      ]
+    }
+  },
+  "moscowQuestions": {
+    "must": {
+      "general": [
+        {
+          "id": "must_general_1",
+          "text": "¿El sistema falla completamente sin esto?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "must_general_2",
+          "text": "¿Hay penalización regulatoria sin esto?",
+          "weight": 1.0,
+          "context": "financial"
+        },
+        {
+          "id": "must_general_3",
+          "text": "¿Se pierde dinero directamente sin esto?",
+          "weight": 1.0,
+          "context": "financial"
+        }
+      ],
+      "financial": [
+        {
+          "id": "must_financial_1",
+          "text": "¿Es requerido por PCI DSS o regulaciones financieras?",
+          "weight": 1.5,
+          "context": "financial"
+        },
+        {
+          "id": "must_financial_2",
+          "text": "¿Impacta la seguridad de transacciones?",
+          "weight": 1.4,
+          "context": "financial"
+        },
+        {
+          "id": "must_financial_3",
+          "text": "¿Es crítico para el procesamiento de pagos?",
+          "weight": 1.3,
+          "context": "financial"
+        }
+      ],
+      "integration": [
+        {
+          "id": "must_integration_1",
+          "text": "¿Es necesario para la comunicación entre sistemas críticos?",
+          "weight": 1.4,
+          "context": "integration"
+        },
+        {
+          "id": "must_integration_2",
+          "text": "¿Su falla causa cascada de errores?",
+          "weight": 1.3,
+          "context": "integration"
+        }
+      ],
+      "backend": [
+        {
+          "id": "must_backend_1",
+          "text": "¿Es parte de la lógica de negocio core?",
+          "weight": 1.3,
+          "context": "backend"
+        },
+        {
+          "id": "must_backend_2",
+          "text": "¿Su ausencia corrompe datos críticos?",
+          "weight": 1.4,
+          "context": "backend"
+        }
+      ],
+      "frontend": [
+        {
+          "id": "must_frontend_1",
+          "text": "¿Es necesario para completar flujos críticos de usuario?",
+          "weight": 1.3,
+          "context": "frontend"
+        },
+        {
+          "id": "must_frontend_2",
+          "text": "¿Su ausencia impide el uso básico del sistema?",
+          "weight": 1.2,
+          "context": "frontend"
+        }
+      ]
+    },
+    "should": {
+      "general": [
+        {
+          "id": "should_general_1",
+          "text": "¿Existe workaround manual aceptable?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "should_general_2",
+          "text": "¿El impacto es en eficiencia, no en operación?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "should_general_3",
+          "text": "¿Se puede postergar 1-2 sprints sin consecuencias graves?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "financial": [
+        {
+          "id": "should_financial_1",
+          "text": "¿Mejora la eficiencia operacional significativamente?",
+          "weight": 1.2,
+          "context": "financial"
+        },
+        {
+          "id": "should_financial_2",
+          "text": "¿Reduce costos operacionales medibles?",
+          "weight": 1.1,
+          "context": "financial"
+        }
+      ],
+      "frontend": [
+        {
+          "id": "should_frontend_1",
+          "text": "¿Mejora significativamente la experiencia de usuario?",
+          "weight": 1.3,
+          "context": "frontend"
+        },
+        {
+          "id": "should_frontend_2",
+          "text": "¿Reduce tiempo de tareas frecuentes?",
+          "weight": 1.2,
+          "context": "frontend"
+        }
+      ]
+    },
+    "could": {
+      "general": [
+        {
+          "id": "could_general_1",
+          "text": "¿Es principalmente cosmético o de conveniencia?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "could_general_2",
+          "text": "¿El valor es marginal para el usuario final?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "could_general_3",
+          "text": "¿Puede esperar al próximo release sin impacto?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ],
+      "frontend": [
+        {
+          "id": "could_frontend_1",
+          "text": "¿Es una mejora estética o de usabilidad menor?",
+          "weight": 1.2,
+          "context": "frontend"
+        },
+        {
+          "id": "could_frontend_2",
+          "text": "¿Agrega funcionalidad 'nice-to-have'?",
+          "weight": 1.1,
+          "context": "frontend"
+        }
+      ]
+    },
+    "wont": {
+      "general": [
+        {
+          "id": "wont_general_1",
+          "text": "¿Está fuera del alcance del proyecto actual?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "wont_general_2",
+          "text": "¿Requiere recursos no disponibles?",
+          "weight": 1.0,
+          "context": "all"
+        },
+        {
+          "id": "wont_general_3",
+          "text": "¿Es para una fase futura del proyecto?",
+          "weight": 1.0,
+          "context": "all"
+        }
+      ]
+    }
+  },
+  "contextualWeights": {
+    "financial": {
+      "independent": 1.2,
+      "negotiable": 0.8,
+      "valuable": 1.1,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.3
+    },
+    "integration": {
+      "independent": 1.3,
+      "negotiable": 1.0,
+      "valuable": 1.0,
+      "estimable": 0.9,
+      "small": 1.1,
+      "testable": 1.2
+    },
+    "frontend": {
+      "independent": 1.0,
+      "negotiable": 1.2,
+      "valuable": 1.1,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "backend": {
+      "independent": 1.1,
+      "negotiable": 0.9,
+      "valuable": 1.0,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.1
+    }
+  },
+  "roleWeights": {
+    "product-owner": {
+      "independent": 0.9,
+      "negotiable": 1.2,
+      "valuable": 1.3,
+      "estimable": 0.8,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "tech-lead": {
+      "independent": 1.2,
+      "negotiable": 1.0,
+      "valuable": 0.9,
+      "estimable": 1.3,
+      "small": 1.1,
+      "testable": 1.1
+    },
+    "developer": {
+      "independent": 1.1,
+      "negotiable": 1.0,
+      "valuable": 0.8,
+      "estimable": 1.2,
+      "small": 1.3,
+      "testable": 1.2
+    },
+    "architect": {
+      "independent": 1.3,
+      "negotiable": 0.9,
+      "valuable": 0.9,
+      "estimable": 1.1,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "analyst": {
+      "independent": 1.0,
+      "negotiable": 1.1,
+      "valuable": 1.2,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.1
+    },
+    "scrum-master": {
+      "independent": 1.0,
+      "negotiable": 1.0,
+      "valuable": 1.0,
+      "estimable": 1.0,
+      "small": 1.2,
+      "testable": 1.0
+    }
+  }
+}

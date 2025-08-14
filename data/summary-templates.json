@@ -1,0 +1,55 @@
+{
+  "investSummary": {
+    "ready": {
+      "title": "✅ User Story Lista para Sprint",
+      "message": "Esta user story cumple todos los criterios INVEST y está lista para desarrollo.",
+      "nextSteps": [
+        "Incluir en próximo sprint planning",
+        "Asignar a desarrollador disponible", 
+        "Preparar casos de prueba detallados"
+      ]
+    },
+    "needsRefinement": {
+      "title": "⚠️ User Story Necesita Refinamiento",
+      "message": "Esta user story tiene algunos criterios que necesitan mejora antes del sprint.",
+      "nextSteps": [
+        "Revisar criterios con puntuación baja",
+        "Programar sesión de refinamiento con el equipo",
+        "Aplicar recomendaciones específicas"
+      ]
+    },
+    "needsRewrite": {
+      "title": "🔴 User Story Necesita Reescritura",
+      "message": "Esta user story no cumple criterios básicos y debe ser reescrita.",
+      "nextSteps": [
+        "Revisar completamente la definición",
+        "Consultar con Product Owner sobre valor",
+        "Considerar dividir en múltiples stories"
+      ]
+    }
+  },
+  "moscowSummary": {
+    "balanced": {
+      "title": "✅ Distribución Balanceada",
+      "message": "La distribución MoSCoW está dentro de los rangos recomendados (60/30/10)."
+    },
+    "tooManyMust": {
+      "title": "⚠️ Demasiados MUST Have",
+      "message": "Tienes más del 60% de requisitos como MUST. Considera reclasificar algunos como SHOULD.",
+      "recommendations": [
+        "Revisa si todos los MUST son realmente críticos",
+        "Busca requisitos que tengan workarounds aceptables",
+        "Considera dividir el alcance en múltiples releases"
+      ]
+    },
+    "tooFewMust": {
+      "title": "⚠️ Pocos MUST Have",
+      "message": "Tienes menos del 40% de requisitos como MUST. Verifica que no falten requisitos críticos.",
+      "recommendations": [
+        "Revisa si hay funcionalidades críticas sin identificar",
+        "Valida requisitos regulatorios obligatorios",
+        "Confirma que el alcance incluye funcionalidad core"
+      ]
+    }
+  }
+}

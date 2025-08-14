@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Final - Sistema INVEST</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/app.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#/">
+                <i class="bi bi-check-square me-2"></i>
+                Sistema INVEST
+            </a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="#/" id="nav-dashboard">Dashboard</a>
+                <a class="nav-link" href="#/moscow" id="nav-moscow">MoSCoW</a>
+                <a class="nav-link" href="#/invest" id="nav-invest">INVEST</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container mt-4">
+        <div class="text-center">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-2">Inicializando sistema...</p>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/evaluation-engine.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/router.js"></script>
+
+    <script>
+        class TestApp {
+            constructor() {
+                this.dataManager = null;
+                this.uiManager = null;
+                this.router = null;
+            }
+
+            async init() {
+                try {
+                    console.log('🚀 Initializing Test App...');
+
+                    // Initialize data manager
+                    this.dataManager = new DataManager();
+                    await this.dataManager.loadData();
+                    console.log('✅ Data Manager loaded');
+
+                    // Initialize UI manager
+                    this.uiManager = new UIManager(this.dataManager);
+                    console.log('✅ UI Manager loaded');
+
+                    // Initialize router with simple routes
+                    this.router = {
+                        currentRoute: '/',
+                        routes: {
+                            '/': () => this.loadDashboard(),
+                            '/moscow': () => this.loadMoscow(),
+                            '/invest': () => this.loadInvest()
+                        },
+
+                        init() {
+                            window.addEventListener('hashchange', () => this.handleRoute());
+                            this.handleRoute();
+                        },
+
+                        handleRoute() {
+                            const hash = window.location.hash.slice(1) || '/';
+                            const route = this.routes[hash];
+                            if (route) {
+                                route();
+                            } else {
+                                this.routes['/']();
+                            }
+                        }
+                    };
+
+                    // Bind router methods to app context
+                    this.router.loadDashboard = () => this.loadDashboard();
+                    this.router.loadMoscow = () => this.loadMoscow();
+                    this.router.loadInvest = () => this.loadInvest();
+
+                    this.router.init();
+
+                    console.log('✅ App initialized successfully');
+
+                } catch (error) {
+                    console.error('❌ App initialization failed:', error);
+                    this.showError(error);
+                }
+            }
+
+            loadDashboard() {
+                const content = `
+                    <div class="row">
+                        <div class="col-12">
+                            <h1>Dashboard</h1>
+                            <p class="text-muted">Sistema de Evaluación INVEST + MoSCoW</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-sort-numeric-down fs-1 text-warning"></i>
+                                    <h5 class="card-title">MoSCoW</h5>
+                                    <p class="card-text">Priorización de requisitos</p>
+                                    <a href="#/moscow" class="btn btn-warning">Evaluar</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-check-square fs-1 text-success"></i>
+                                    <h5 class="card-title">INVEST</h5>
+                                    <p class="card-text">Calidad de user stories</p>
+                                    <a href="#/invest" class="btn btn-success">Evaluar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                this.renderContent(content);
+                this.updateNavigation('dashboard');
+            }
+
+            async loadMoscow() {
+                try {
+                    const content = await this.uiManager.generatePageContent('moscow-evaluation');
+                    this.renderContent(content);
+                    await this.uiManager.initializePage('moscow-evaluation');
+                    this.updateNavigation('moscow');
+                } catch (error) {
+                    console.error('Error loading Moscow:', error);
+                    this.showError(error);
+                }
+            }
+
+            async loadInvest() {
+                try {
+                    const content = await this.uiManager.generatePageContent('invest-evaluation');
+                    this.renderContent(content);
+                    await this.uiManager.initializePage('invest-evaluation');
+                    this.updateNavigation('invest');
+                } catch (error) {
+                    console.error('Error loading INVEST:', error);
+                    this.showError(error);
+                }
+            }
+
+            renderContent(content) {
+                const container = document.getElementById('main-content');
+                if (container) {
+                    container.innerHTML = content;
+                }
+            }
+
+            updateNavigation(active) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                const activeLink = document.getElementById(`nav-${active}`); \n                if (activeLink) { \n                    activeLink.classList.add('active'); \n } \n
+            } \n            \n            showError(error) { \n                const content = `\n                    <div class=\"alert alert-danger\">\n                        <h4>Error</h4>\n                        <p>${error.message}</p>\n                        <button class=\"btn btn-outline-danger\" onclick=\"window.location.reload()\">\n                            Recargar Página\n                        </button>\n                    </div>\n                `; \n                this.renderContent(content); \n } \n
+        } \n        \n        // Initialize app when DOM is ready\n        document.addEventListener('DOMContentLoaded', () => {\n            const app = new TestApp();\n            app.init();\n        });\n    </script>
+    \n
+</body>\n
+
+</html>"

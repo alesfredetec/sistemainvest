@@ -1,0 +1,459 @@
+{
+  "financialInvestChecklist": {
+    "independent": {
+      "analista": {
+        "obligatorio": [
+          {
+            "id": "ind_ana_ob_1",
+            "text": "¿Está identificado el proceso principal (pagos/wallet/QR/POS)?",
+            "points": 2,
+            "verification": "Diagrama de proceso validado por stakeholder"
+          },
+          {
+            "id": "ind_ana_ob_2",
+            "text": "¿Están mapeados los inputs y outputs del proceso?",
+            "points": 4,
+            "verification": "Documentación de flujo de datos completa"
+          },
+          {
+            "id": "ind_ana_ob_3",
+            "text": "¿Están documentados los estados del proceso?",
+            "points": 2,
+            "verification": "Diagrama de estados validado"
+          },
+          {
+            "id": "ind_ana_ob_4",
+            "text": "¿Están identificadas las dependencias upstream y downstream?",
+            "points": 6,
+            "verification": "Matrix de dependencias aprobada"
+          },
+          {
+            "id": "ind_ana_ob_5",
+            "text": "¿Están definidos fallbacks para dependencias críticas?",
+            "points": 4,
+            "verification": "Plan de contingencia documentado"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "ind_ana_co_1",
+            "text": "¿Se realizó validación con stakeholders (si impacta >1 área)?",
+            "points": 6,
+            "condition": "Impacta múltiples áreas de negocio",
+            "verification": "Actas de reunión firmadas"
+          }
+        ],
+        "opcional": [
+          {
+            "id": "ind_ana_op_1",
+            "text": "¿Están especificados contratos funcionales?",
+            "points": 2,
+            "verification": "Documentos de interface disponibles"
+          }
+        ]
+      },
+      "tech-lead": {
+        "obligatorio": [
+          {
+            "id": "ind_tl_ob_1",
+            "text": "¿Está evaluado el acoplamiento técnico (datos/funciones/temporal)?",
+            "points": 12,
+            "verification": "Reporte de análisis de acoplamiento"
+          },
+          {
+            "id": "ind_tl_ob_2",
+            "text": "¿Están identificadas APIs externas críticas (Coelsa/Visa)?",
+            "points": 6,
+            "verification": "Documento de APIs y contingencias"
+          },
+          {
+            "id": "ind_tl_ob_3",
+            "text": "¿Están definidas estrategias de contingencia y circuit breakers?",
+            "points": 4,
+            "verification": "Implementación de políticas Polly"
+          },
+          {
+            "id": "ind_tl_ob_4",
+            "text": "¿Está confirmado deployment independiente posible?",
+            "points": 3,
+            "verification": "Procedimiento de deployment documentado"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "ind_tl_co_1",
+            "text": "¿Está evaluado uso de recursos compartidos (BD/cache/queues)?",
+            "points": 8,
+            "condition": "Si comparte recursos",
+            "verification": "Plan de aislamiento de recursos"
+          }
+        ]
+      },
+      "architect": {
+        "obligatorio": [
+          {
+            "id": "ind_arch_ob_1",
+            "text": "¿Están definidos límites del dominio usando DDD?",
+            "points": 8,
+            "verification": "Modelo de dominio documentado"
+          },
+          {
+            "id": "ind_arch_ob_2",
+            "text": "¿Están identificados aggregates y domain events?",
+            "points": 4,
+            "verification": "Catálogo de eventos documentado"
+          },
+          {
+            "id": "ind_arch_ob_3",
+            "text": "¿Está diseñado schema de eventos y event sourcing?",
+            "points": 4,
+            "verification": "Documentación de eventos"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "ind_arch_co_1",
+            "text": "¿Está evaluada necesidad de Saga pattern?",
+            "points": 4,
+            "condition": "Si requiere transacciones complejas",
+            "verification": "Diseño de Saga documentado"
+          }
+        ]
+      },
+      "developer": {
+        "obligatorio": [
+          {
+            "id": "ind_dev_ob_1",
+            "text": "¿Están creadas abstracciones para dependencias externas?",
+            "points": 4,
+            "verification": "Código de interfaces implementado"
+          },
+          {
+            "id": "ind_dev_ob_2",
+            "text": "¿Está configurado DI container (.NET Core)?",
+            "points": 3,
+            "verification": "Configuración DI funcional"
+          },
+          {
+            "id": "ind_dev_ob_3",
+            "text": "¿Están implementadas Polly policies para servicios externos?",
+            "points": 3,
+            "verification": "Políticas Polly implementadas"
+          }
+        ]
+      }
+    },
+    "negotiable": {
+      "product-owner": {
+        "obligatorio": [
+          {
+            "id": "neg_po_ob_1",
+            "text": "¿Están definidas features Must/Should/Could/Won't usando MoSCoW?",
+            "points": 15,
+            "verification": "Lista MoSCoW aprobada"
+          },
+          {
+            "id": "neg_po_ob_2",
+            "text": "¿Están categorizados criterios core vs secundarios vs fallback?",
+            "points": 12,
+            "verification": "Criterios categorizados y aprobados"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "neg_po_co_1",
+            "text": "¿Están definidos checkpoints de revisión y canales de feedback?",
+            "points": 8,
+            "condition": "Para funcionalidades >5 story points",
+            "verification": "Calendario de feedback establecido"
+          },
+          {
+            "id": "neg_po_co_2",
+            "text": "¿Están identificados aspectos no negociables (PCI DSS)?",
+            "points": 2,
+            "condition": "Para funcionalidades financieras",
+            "verification": "Lista de constraints regulatorios"
+          }
+        ]
+      },
+      "analista": {
+        "obligatorio": [
+          {
+            "id": "neg_ana_ob_1",
+            "text": "¿Están escritas historias con formato estándar y contexto refinable?",
+            "points": 12,
+            "verification": "User stories formateadas correctamente"
+          },
+          {
+            "id": "neg_ana_ob_2",
+            "text": "¿Están escritos criterios en formato Given-When-Then con variaciones?",
+            "points": 10,
+            "verification": "Criterios evolutivos documentados"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "neg_ana_co_1",
+            "text": "¿Está planificado prototipo de validación?",
+            "points": 5,
+            "condition": "Para funcionalidades nuevas/complejas",
+            "verification": "Plan de prototipado"
+          }
+        ]
+      }
+    },
+    "valuable": {
+      "product-owner": {
+        "obligatorio": [
+          {
+            "id": "val_po_ob_1",
+            "text": "¿Está calculado ROI (inversión/ingresos/payback/métricas)?",
+            "points": 20,
+            "verification": "Business case con ROI calculado"
+          },
+          {
+            "id": "val_po_ob_2",
+            "text": "¿Están definidos KPIs (conversión/volumen/tiempo/satisfacción)?",
+            "points": 15,
+            "verification": "Dashboard de KPIs definido"
+          },
+          {
+            "id": "val_po_ob_3",
+            "text": "¿Está validado problema de negocio real con stakeholders?",
+            "points": 10,
+            "verification": "Business case aprobado por stakeholders"
+          }
+        ]
+      },
+      "analista": {
+        "obligatorio": [
+          {
+            "id": "val_ana_ob_1",
+            "text": "¿Están mapeados journey actual vs mejorado con puntos de dolor?",
+            "points": 10,
+            "verification": "Journey maps antes/después documentados"
+          },
+          {
+            "id": "val_ana_ob_2",
+            "text": "¿Están cuantificadas mejoras de eficiencia de procesos?",
+            "points": 8,
+            "verification": "Análisis de eficiencia de procesos"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "val_ana_co_1",
+            "text": "¿Está proyectada reducción de errores en transacciones?",
+            "points": 4,
+            "condition": "Si aborda problemas de calidad",
+            "verification": "Análisis de reducción de errores"
+          }
+        ]
+      }
+    },
+    "estimable": {
+      "product-owner": {
+        "obligatorio": [
+          {
+            "id": "est_po_ob_1",
+            "text": "¿Está evaluada complejidad de reglas financieras (Simple/Media/Alta)?",
+            "points": 8,
+            "verification": "Assessment de complejidad documentado"
+          },
+          {
+            "id": "est_po_ob_2",
+            "text": "¿Está evaluado impacto PCI DSS y controles OWASP?",
+            "points": 6,
+            "verification": "Análisis de compliance completado"
+          },
+          {
+            "id": "est_po_ob_3",
+            "text": "¿Están catalogadas APIs externas y PSPs necesarios?",
+            "points": 4,
+            "verification": "Matriz de integraciones documentada"
+          }
+        ]
+      },
+      "analista": {
+        "obligatorio": [
+          {
+            "id": "est_ana_ob_1",
+            "text": "¿Está completado análisis de puntos función (EI/EO/EQ)?",
+            "points": 10,
+            "verification": "Análisis FP documentado"
+          },
+          {
+            "id": "est_ana_ob_2",
+            "text": "¿Están divididas historias >13 puntos en sub-historias independientes?",
+            "points": 8,
+            "verification": "Descomposición aprobada por PO"
+          },
+          {
+            "id": "est_ana_ob_3",
+            "text": "¿Están catalogadas reglas por tipo y complejidad (1-5)?",
+            "points": 5,
+            "verification": "Catálogo de reglas con complejidad"
+          }
+        ]
+      },
+      "tech-lead": {
+        "obligatorio": [
+          {
+            "id": "est_tl_ob_1",
+            "text": "¿Está aplicada escala de complejidad con consenso del equipo?",
+            "points": 12,
+            "verification": "Planning poker completado"
+          },
+          {
+            "id": "est_tl_ob_2",
+            "text": "¿Está evaluado impacto en arquitectura y otros microservicios?",
+            "points": 8,
+            "verification": "Assessment de impacto arquitectural"
+          },
+          {
+            "id": "est_tl_ob_3",
+            "text": "¿Está estimado esfuerzo de integración con APIs externas?",
+            "points": 6,
+            "verification": "Estimación de integraciones"
+          }
+        ]
+      }
+    },
+    "small": {
+      "scrum-master": {
+        "obligatorio": [
+          {
+            "id": "sml_sm_ob_1",
+            "text": "¿Está validada capacity total vs estimación (horas/ausencias/foco)?",
+            "points": 12,
+            "verification": "Cálculo de capacity vs demand"
+          },
+          {
+            "id": "sml_sm_ob_2",
+            "text": "¿Está calculada velocity promedio y variabilidad últimos 3 sprints?",
+            "points": 10,
+            "verification": "Análisis de velocity documentado"
+          }
+        ],
+        "condicional": [
+          {
+            "id": "sml_sm_co_1",
+            "text": "¿Están mapeadas dependencias externas críticas con timeline?",
+            "points": 5,
+            "condition": "Si tiene dependencias externas",
+            "verification": "Timeline de dependencias"
+          }
+        ]
+      },
+      "product-owner": {
+        "obligatorio": [
+          {
+            "id": "sml_po_ob_1",
+            "text": "¿Está definida funcionalidad mínima viable demostrable?",
+            "points": 10,
+            "verification": "MVP definition aprobada"
+          },
+          {
+            "id": "sml_po_ob_2",
+            "text": "¿Están categorizados todos los requisitos con MoSCoW?",
+            "points": 8,
+            "verification": "Categorización MoSCoW completada"
+          }
+        ]
+      },
+      "tech-lead": {
+        "obligatorio": [
+          {
+            "id": "sml_tl_ob_1",
+            "text": "¿Están divididas tareas en ≤8 horas cada una?",
+            "points": 8,
+            "verification": "Task breakdown completado"
+          }
+        ]
+      }
+    },
+    "testable": {
+      "analista": {
+        "obligatorio": [
+          {
+            "id": "tst_ana_ob_1",
+            "text": "¿Están escritos criterios en formato Given-When-Then medibles?",
+            "points": 15,
+            "verification": "Criterios testeables documentados"
+          },
+          {
+            "id": "tst_ana_ob_2",
+            "text": "¿Están definidos casos de prueba específicos y datos de prueba?",
+            "points": 10,
+            "verification": "Plan de pruebas completo"
+          }
+        ]
+      },
+      "developer": {
+        "obligatorio": [
+          {
+            "id": "tst_dev_ob_1",
+            "text": "¿Está estimado esfuerzo para >80% cobertura de unit tests?",
+            "points": 8,
+            "verification": "Estimación de testing"
+          },
+          {
+            "id": "tst_dev_ob_2",
+            "text": "¿Está considerada complejidad de mocks para dependencias?",
+            "points": 4,
+            "verification": "Estrategia de mocking definida"
+          }
+        ]
+      }
+    }
+  },
+  "scoringThresholds": {
+    "independent": {
+      "minimum": 85,
+      "optimal": 95,
+      "total": 100
+    },
+    "negotiable": {
+      "minimum": 70,
+      "optimal": 85,
+      "total": 100
+    },
+    "valuable": {
+      "minimum": 90,
+      "optimal": 95,
+      "total": 100
+    },
+    "estimable": {
+      "minimum": 95,
+      "optimal": 98,
+      "total": 100
+    },
+    "small": {
+      "minimum": 90,
+      "optimal": 95,
+      "total": 100
+    },
+    "testable": {
+      "minimum": 95,
+      "optimal": 98,
+      "total": 100
+    }
+  },
+  "overallINVESTScore": {
+    "ready": {
+      "minPercentage": 85,
+      "description": "Lista para desarrollo - Cumple todos los criterios INVEST",
+      "action": "Proceder con implementación"
+    },
+    "needsRefinement": {
+      "minPercentage": 65,
+      "description": "Necesita refinamiento - Algunos criterios requieren mejora",
+      "action": "Programar sesión de refinamiento"
+    },
+    "needsRewrite": {
+      "minPercentage": 0,
+      "description": "Necesita reescritura - No cumple criterios básicos",
+      "action": "Reescribir completamente la story"
+    }
+  }
+}

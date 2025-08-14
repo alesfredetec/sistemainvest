@@ -1,0 +1,491 @@
+{
+  "investScoring": {
+    "independent": {
+      "0": {
+        "label": "Altamente dependiente",
+        "description": "Requiere múltiples dependencias complejas o no disponibles",
+        "examples": [
+          "Necesita nueva arquitectura completa",
+          "Depende de múltiples integraciones complejas",
+          "Requiere cambios en sistemas externos no controlados"
+        ],
+        "indicators": [
+          "Más de 3 dependencias críticas",
+          "Dependencias con timeline incierto",
+          "Requiere coordinación con equipos externos"
+        ]
+      },
+      "1": {
+        "label": "Parcialmente dependiente",
+        "description": "Requiere algunas dependencias que pueden resolverse en el sprint",
+        "examples": [
+          "Necesita integración simple con API existente",
+          "Requiere nueva tabla de base de datos",
+          "Depende de configuración menor"
+        ],
+        "indicators": [
+          "1-2 dependencias menores",
+          "Dependencias controlables por el equipo",
+          "Timeline de dependencias claro"
+        ]
+      },
+      "2": {
+        "label": "Mayormente independiente",
+        "description": "Requiere dependencias menores que están disponibles",
+        "examples": [
+          "Usa API de pagos ya disponible",
+          "Depende de validación de cuenta existente",
+          "Utiliza componentes UI ya desarrollados"
+        ],
+        "indicators": [
+          "Dependencias ya disponibles",
+          "Mínima coordinación requerida",
+          "Riesgo bajo de bloqueos"
+        ]
+      },
+      "3": {
+        "label": "Completamente independiente",
+        "description": "No requiere ninguna otra story para ser implementada y probada",
+        "examples": [
+          "Ver saldo actual - usa datos existentes",
+          "Generar reporte mensual - funcionalidad aislada",
+          "Cambiar configuración personal"
+        ],
+        "indicators": [
+          "Cero dependencias externas",
+          "Puede desarrollarse en paralelo",
+          "Testing completamente aislado"
+        ]
+      }
+    },
+    "negotiable": {
+      "0": {
+        "label": "No negociable",
+        "description": "Todos los detalles están completamente especificados",
+        "examples": [
+          "Formato exacto requerido por entidad regulatoria",
+          "Protocolo de seguridad específico mandatorio",
+          "Interfaz legacy que no puede cambiar"
+        ],
+        "indicators": [
+          "Especificaciones técnicas fijas",
+          "Regulaciones estrictas",
+          "Contratos con terceros inmutables"
+        ]
+      },
+      "1": {
+        "label": "Parcialmente negociable",
+        "description": "La mayoría de detalles están definidos, poca flexibilidad",
+        "examples": [
+          "Cumplimiento PCI DSS con algunos aspectos flexibles",
+          "Integración con sistema específico pero métodos variables",
+          "Formato de datos con campos opcionales"
+        ],
+        "indicators": [
+          "Algunos aspectos fijos por regulación",
+          "Flexibilidad en detalles menores",
+          "Core requirements inmutables"
+        ]
+      },
+      "2": {
+        "label": "Mayormente negociable",
+        "description": "Algunos aspectos están fijos, otros pueden ajustarse",
+        "examples": [
+          "Flujo de pago básico definido, UI flexible",
+          "Datos requeridos fijos, presentación variable",
+          "Funcionalidad core clara, detalles ajustables"
+        ],
+        "indicators": [
+          "Objetivos claros, métodos flexibles",
+          "Algunos constraints técnicos",
+          "Espacio para optimización"
+        ]
+      },
+      "3": {
+        "label": "Completamente negociable",
+        "description": "Define el QUÉ claramente, permite flexibilidad en el CÓMO",
+        "examples": [
+          "Notificaciones - canal puede decidirse después",
+          "Reportes - formato específico es flexible",
+          "Dashboard - layout y componentes variables"
+        ],
+        "indicators": [
+          "Solo objetivos de negocio definidos",
+          "Múltiples soluciones técnicas viables",
+          "Equipo puede proponer alternativas"
+        ]
+      }
+    },
+    "valuable": {
+      "0": {
+        "label": "Sin valor claro",
+        "description": "No se identifica beneficio tangible para usuarios o negocio",
+        "examples": [
+          "Refactoring sin beneficio visible",
+          "Logs detallados sin uso específico",
+          "Cambios cosméticos sin justificación"
+        ],
+        "indicators": [
+          "No hay métricas de éxito definidas",
+          "Usuarios no lo solicitan",
+          "ROI no calculable"
+        ]
+      },
+      "1": {
+        "label": "Poco valioso",
+        "description": "Agrega conveniencia pero no es esencial",
+        "examples": [
+          "Cambiar color del tema",
+          "Ordenar listas por diferentes campos",
+          "Shortcuts de teclado adicionales"
+        ],
+        "indicators": [
+          "Mejora marginal de experiencia",
+          "Beneficio para pocos usuarios",
+          "ROI bajo pero positivo"
+        ]
+      },
+      "2": {
+        "label": "Moderadamente valioso",
+        "description": "Mejora la experiencia o eficiencia de manera notable",
+        "examples": [
+          "Filtros de búsqueda avanzados",
+          "Exportar reportes para análisis",
+          "Notificaciones automáticas"
+        ],
+        "indicators": [
+          "Mejora eficiencia medible",
+          "Beneficia a usuarios frecuentes",
+          "ROI positivo claro"
+        ]
+      },
+      "3": {
+        "label": "Altamente valioso",
+        "description": "Resuelve un problema crítico o genera valor significativo",
+        "examples": [
+          "Procesamiento de pagos core",
+          "Alertas de fraude en tiempo real",
+          "Autenticación de usuarios"
+        ],
+        "indicators": [
+          "Crítico para operación del negocio",
+          "Alto impacto en métricas clave",
+          "ROI muy alto"
+        ]
+      }
+    },
+    "estimable": {
+      "0": {
+        "label": "No estimable",
+        "description": "Demasiadas incógnitas, requiere investigación previa",
+        "examples": [
+          "IA para predecir necesidades de usuario",
+          "Cumplir nueva regulación sin especificar",
+          "Integración con sistema desconocido"
+        ],
+        "indicators": [
+          "Tecnología no probada",
+          "Requisitos vagos o cambiantes",
+          "Múltiples incertidumbres técnicas"
+        ]
+      },
+      "1": {
+        "label": "Difícil de estimar",
+        "description": "Muchas incertidumbres técnicas o de alcance",
+        "examples": [
+          "Mejorar performance del sistema",
+          "Integrar con sistema legacy desconocido",
+          "Migración de datos compleja"
+        ],
+        "indicators": [
+          "Alcance poco claro",
+          "Tecnología parcialmente conocida",
+          "Riesgos técnicos identificados"
+        ]
+      },
+      "2": {
+        "label": "Estimable con investigación",
+        "description": "Requiere análisis técnico pero es factible",
+        "examples": [
+          "Integración con API externa conocida",
+          "Migración de formato A a formato B",
+          "Implementar patrón conocido en nuevo contexto"
+        ],
+        "indicators": [
+          "Tecnología conocida",
+          "Alcance mayormente claro",
+          "Riesgos manejables"
+        ]
+      },
+      "3": {
+        "label": "Fácilmente estimable",
+        "description": "Alcance claro, tecnología conocida, sin incertidumbres",
+        "examples": [
+          "CRUD simple de entidad",
+          "Agregar campo a formulario existente",
+          "Mostrar historial de transacciones"
+        ],
+        "indicators": [
+          "Tecnología dominada por el equipo",
+          "Alcance completamente definido",
+          "Sin riesgos técnicos"
+        ]
+      }
+    },
+    "small": {
+      "0": {
+        "label": "Épica",
+        "description": "Múltiples sprints, debe dividirse en stories más pequeñas",
+        "examples": [
+          "Sistema de e-commerce completo",
+          "Migrar toda la plataforma a la nube",
+          "Implementar nuevo módulo completo"
+        ],
+        "indicators": [
+          "Más de 2 semanas de trabajo",
+          "Requiere múltiples desarrolladores",
+          "Múltiples componentes afectados"
+        ]
+      },
+      "1": {
+        "label": "Demasiado grande",
+        "description": "Más de una semana, requiere división",
+        "examples": [
+          "Sistema de notificaciones completo",
+          "Dashboard con múltiples widgets",
+          "Módulo de reportes avanzados"
+        ],
+        "indicators": [
+          "1-2 semanas de trabajo",
+          "Puede requerir múltiples desarrolladores",
+          "Varios componentes relacionados"
+        ]
+      },
+      "2": {
+        "label": "Tamaño adecuado",
+        "description": "3-5 días de trabajo, cabe cómodamente en un sprint",
+        "examples": [
+          "Registro con email y contraseña",
+          "Generar reporte mensual de ventas",
+          "Implementar filtro de búsqueda"
+        ],
+        "indicators": [
+          "3-5 días de desarrollo",
+          "Una persona puede completarlo",
+          "Testing incluido en el tiempo"
+        ]
+      },
+      "3": {
+        "label": "Muy pequeño",
+        "description": "1-2 días de trabajo, una persona puede completarlo",
+        "examples": [
+          "Ver saldo actual en dashboard",
+          "Cambiar texto de un botón",
+          "Agregar validación simple"
+        ],
+        "indicators": [
+          "1-2 días máximo",
+          "Cambios localizados",
+          "Testing simple"
+        ]
+      }
+    },
+    "testable": {
+      "0": {
+        "label": "No testable",
+        "description": "Criterios vagos, subjetivos o imposibles de verificar",
+        "examples": [
+          "El sistema debe ser mejor",
+          "El equipo debe ser más productivo",
+          "La interfaz debe ser bonita"
+        ],
+        "indicators": [
+          "Criterios subjetivos",
+          "Sin métricas definidas",
+          "Imposible verificar objetivamente"
+        ]
+      },
+      "1": {
+        "label": "Parcialmente testable",
+        "description": "Algunos criterios vagos o subjetivos",
+        "examples": [
+          "Sistema fácil de usar",
+          "Reportes útiles",
+          "Performance aceptable"
+        ],
+        "indicators": [
+          "Algunos criterios subjetivos",
+          "Métricas parcialmente definidas",
+          "Verificación parcialmente objetiva"
+        ]
+      },
+      "2": {
+        "label": "Mayormente testable",
+        "description": "Criterios claros con algunos aspectos subjetivos",
+        "examples": [
+          "Interfaz intuitiva con criterios específicos",
+          "Respuesta rápida con tiempos definidos",
+          "Reportes completos con campos específicos"
+        ],
+        "indicators": [
+          "Criterios mayormente objetivos",
+          "Métricas definidas",
+          "Casos de prueba creables"
+        ]
+      },
+      "3": {
+        "label": "Completamente testable",
+        "description": "Criterios de aceptación claros y medibles",
+        "examples": [
+          "Login con credenciales válidas accede al sistema",
+          "Exportar CSV descarga archivo con formato específico",
+          "Transferencia actualiza saldos en tiempo real"
+        ],
+        "indicators": [
+          "Criterios Given-When-Then",
+          "Métricas específicas",
+          "Verificación objetiva completa"
+        ]
+      }
+    }
+  },
+  "moscowScoring": {
+    "must": {
+      "criteria": [
+        "Sistema falla completamente sin esto",
+        "Penalización regulatoria directa",
+        "Pérdida de dinero inmediata",
+        "Riesgo de seguridad crítico",
+        "Incumplimiento legal"
+      ],
+      "examples": {
+        "financial": [
+          "Autenticación de usuarios",
+          "Validación PCI DSS",
+          "Procesamiento de pagos core",
+          "Logging de auditoría",
+          "Encriptación de datos sensibles"
+        ],
+        "integration": [
+          "Conexión con switch de pagos",
+          "Manejo de errores críticos",
+          "Timeout y retry policies",
+          "Monitoreo de salud de servicios"
+        ],
+        "backend": [
+          "Validación de datos críticos",
+          "Transacciones ACID",
+          "Backup automático",
+          "Control de concurrencia"
+        ],
+        "frontend": [
+          "Flujos críticos de usuario",
+          "Manejo de errores de red",
+          "Validación de formularios críticos"
+        ]
+      }
+    },
+    "should": {
+      "criteria": [
+        "Workaround manual existe",
+        "Impacto en eficiencia, no operación",
+        "Postergable 1-2 sprints",
+        "Mejora significativa pero no crítica",
+        "Reduce costos operacionales"
+      ],
+      "examples": {
+        "financial": [
+          "Dashboard en tiempo real",
+          "Notificaciones automáticas",
+          "Reportes automatizados",
+          "Reconciliación automática"
+        ],
+        "integration": [
+          "Monitoreo avanzado",
+          "Métricas detalladas",
+          "Alertas proactivas"
+        ],
+        "backend": [
+          "Optimizaciones de performance",
+          "Cache inteligente",
+          "Compresión de datos"
+        ],
+        "frontend": [
+          "Mejoras de UX significativas",
+          "Shortcuts de teclado",
+          "Filtros avanzados"
+        ]
+      }
+    },
+    "could": {
+      "criteria": [
+        "Principalmente cosmético",
+        "Valor marginal",
+        "Puede esperar próximo release",
+        "Nice-to-have",
+        "Conveniencia menor"
+      ],
+      "examples": {
+        "financial": [
+          "Temas personalizables",
+          "Gráficos adicionales",
+          "Exportación en múltiples formatos"
+        ],
+        "integration": [
+          "Métricas adicionales",
+          "Logs más detallados",
+          "Documentación automática"
+        ],
+        "backend": [
+          "Optimizaciones menores",
+          "Refactoring no crítico",
+          "Mejoras de código"
+        ],
+        "frontend": [
+          "Animaciones",
+          "Mejoras estéticas",
+          "Funcionalidades de conveniencia"
+        ]
+      }
+    },
+    "wont": {
+      "criteria": [
+        "Fuera del alcance actual",
+        "Recursos no disponibles",
+        "Fase futura del proyecto",
+        "Tecnología no madura",
+        "ROI negativo"
+      ],
+      "examples": {
+        "general": [
+          "Funcionalidades experimentales",
+          "Integraciones con sistemas futuros",
+          "Tecnologías bleeding-edge",
+          "Características para mercados no objetivo"
+        ]
+      }
+    }
+  },
+  "contextualGuidance": {
+    "financial": {
+      "focus": "Seguridad, compliance, auditoría",
+      "priorities": ["Regulaciones", "Seguridad", "Auditoría", "Performance"],
+      "riskFactors": ["PCI DSS", "Regulaciones locales", "Fraude", "Disponibilidad"]
+    },
+    "integration": {
+      "focus": "Confiabilidad, monitoreo, error handling",
+      "priorities": ["Disponibilidad", "Monitoreo", "Error handling", "Performance"],
+      "riskFactors": ["Timeouts", "Dependencias externas", "Versionado", "Compatibilidad"]
+    },
+    "frontend": {
+      "focus": "Experiencia de usuario, accesibilidad, responsive",
+      "priorities": ["UX", "Accesibilidad", "Performance", "Responsive"],
+      "riskFactors": ["Browsers", "Dispositivos", "Conectividad", "Usabilidad"]
+    },
+    "backend": {
+      "focus": "Performance, escalabilidad, datos",
+      "priorities": ["Performance", "Escalabilidad", "Integridad", "Seguridad"],
+      "riskFactors": ["Carga", "Concurrencia", "Datos", "Recursos"]
+    }
+  }
+}

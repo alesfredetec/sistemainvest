@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Syntax - Sistema INVEST + MoSCoW</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left-color: #17a2b8;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de Sintaxis JavaScript</h1>
+    <p>Verificando que todos los módulos se cargan correctamente sin errores de sintaxis.</p>
+    <div class="status info">
+        <strong>✅ Errores Corregidos:</strong><br>
+        • UI Manager: Reemplazado todos los usos de 'eval' por 'evaluation'<br>
+        • Utils: Reescrito completamente sin código duplicado<br>
+        • Chart Manager: Recreado sin usos de 'eval' o 'arguments'<br>
+        • Todos los módulos ahora son compatibles con strict mode
+    </div>
+    
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Cargando módulos...</p>
+    </div>
+    
+    <div id="results" style="display: none;">
+        <div class="test-section">
+            <h2>Resultados de Carga de Módulos</h2>
+            <div id="module-results"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test de Funcionalidad Básica</h2>
+            <div id="functionality-results"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        async function testModules() {
+            const results = [];
+            const modules = [
+                { name: 'Utils', path: './js/utils.js' },
+                { name: 'DataManager', path: './js/data-manager.js' },
+                { name: 'EvaluationEngine', path: './js/evaluation-engine.js' },
+                { name: 'ChartManager', path: './js/chart-manager.js' },
+                { name: 'Router', path: './js/router.js' },
+                { name: 'UIManager', path: './js/ui-manager.js' },
+                { name: 'App', path: './js/app.js' }
+            ];
+
+            for (const module of modules) {
+                try {
+                    console.log(`Testing ${module.name}...`);
+                    const imported = await import(module.path);
+                    results.push({
+                        name: module.name,
+                        status: 'success',
+                        message: 'Módulo cargado correctamente',
+                        exports: Object.keys(imported)
+                    });
+                } catch (error) {
+                    console.error(`Error loading ${module.name}:`, error);
+                    results.push({
+                        name: module.name,
+                        status: 'error',
+                        message: error.message,
+                        stack: error.stack
+                    });
+                }
+            }
+
+            return results;
+        }
+
+        async function testBasicFunctionality() {
+            const tests = [];
+            
+            try {
+                // Test Utils
+                const { Utils, appErrorHandler, logger } = await import('./js/utils.js');
+                
+                tests.push({
+                    name: 'Utils.formatDate',
+                    status: Utils.formatDate ? 'success' : 'error',
+                    message: Utils.formatDate ? 'Método disponible' : 'Método no encontrado'
+                });
+                
+                tests.push({
+                    name: 'ErrorHandler',
+                    status: appErrorHandler ? 'success' : 'error',
+                    message: appErrorHandler ? 'Instancia creada' : 'No se pudo crear instancia'
+                });
+                
+                tests.push({
+                    name: 'Logger',
+                    status: logger ? 'success' : 'error',
+                    message: logger ? 'Instancia creada' : 'No se pudo crear instancia'
+                });
+
+                // Test DataManager
+                const { DataManager } = await import('./js/data-manager.js');
+                const dataManager = new DataManager();
+                
+                tests.push({
+                    name: 'DataManager instantiation',
+                    status: dataManager ? 'success' : 'error',
+                    message: dataManager ? 'Instancia creada correctamente' : 'Error creando instancia'
+                });
+
+                // Test EvaluationEngine
+                const { EvaluationEngine } = await import('./js/evaluation-engine.js');
+                const evaluationEngine = new EvaluationEngine(dataManager);
+                
+                tests.push({
+                    name: 'EvaluationEngine instantiation',
+                    status: evaluationEngine ? 'success' : 'error',
+                    message: evaluationEngine ? 'Instancia creada correctamente' : 'Error creando instancia'
+                });
+
+                // Test ChartManager
+                const { ChartManager } = await import('./js/chart-manager.js');
+                const chartManager = new ChartManager();
+                
+                tests.push({
+                    name: 'ChartManager instantiation',
+                    status: chartManager ? 'success' : 'error',
+                    message: chartManager ? 'Instancia creada correctamente' : 'Error creando instancia'
+                });
+
+            } catch (error) {
+                tests.push({
+                    name: 'Basic functionality test',
+                    status: 'error',
+                    message: error.message,
+                    stack: error.stack
+                });
+            }
+
+            return tests;
+        }
+
+        async function runTests() {
+            try {
+                // Test module loading
+                const moduleResults = await testModules();
+                
+                // Test basic functionality
+                const functionalityResults = await testBasicFunctionality();
+                
+                // Hide loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                
+                // Display module results
+                const moduleContainer = document.getElementById('module-results');
+                moduleContainer.innerHTML = moduleResults.map(result => `
+                    <div class="status ${result.status}">
+                        <strong>${result.name}</strong>: ${result.message}
+                        ${result.exports ? `<br><small>Exports: ${result.exports.join(', ')}</small>` : ''}
+                        ${result.stack ? `<br><small>Stack: ${result.stack}</small>` : ''}
+                    </div>
+                `).join('');
+                
+                // Display functionality results
+                const functionalityContainer = document.getElementById('functionality-results');
+                functionalityContainer.innerHTML = functionalityResults.map(result => `
+                    <div class="status ${result.status}">
+                        <strong>${result.name}</strong>: ${result.message}
+                        ${result.stack ? `<br><small>Stack: ${result.stack}</small>` : ''}
+                    </div>
+                `).join('');
+                
+                // Summary
+                const totalModules = moduleResults.length;
+                const successfulModules = moduleResults.filter(r => r.status === 'success').length;
+                const totalTests = functionalityResults.length;
+                const successfulTests = functionalityResults.filter(r => r.status === 'success').length;
+                
+                const summary = document.createElement('div');
+                summary.className = 'test-section';
+                summary.innerHTML = `
+                    <h2>📊 Resumen</h2>
+                    <div class="status info">
+                        <strong>Módulos:</strong> ${successfulModules}/${totalModules} cargados correctamente<br>
+                        <strong>Tests:</strong> ${successfulTests}/${totalTests} pasaron correctamente<br>
+                        <strong>Estado general:</strong> ${(successfulModules === totalModules && successfulTests === totalTests) ? '✅ Todos los tests pasaron' : '⚠️ Algunos tests fallaron'}
+                    </div>
+                `;
+                
+                document.getElementById('results').appendChild(summary);
+                
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                document.getElementById('module-results').innerHTML = `
+                    <div class="status error">
+                        <strong>Error crítico:</strong> ${error.message}<br>
+                        <small>${error.stack}</small>
+                    </div>
+                `;
+            }
+        }
+
+        // Run tests when page loads
+        runTests();
+    </script>
+</body>
+</html>

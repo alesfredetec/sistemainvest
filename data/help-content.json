@@ -1,0 +1,460 @@
+{
+  "investHelp": {
+    "independent": {
+      "title": "Criterio: Independent (Independiente)",
+      "description": "La user story puede desarrollarse sin depender de otras stories del sprint actual",
+      "scoringGuide": {
+        "3": {
+          "label": "Completamente independiente",
+          "description": "No requiere ninguna otra story para ser implementada y probada",
+          "examples": [
+            "Como usuario quiero ver mi saldo actual - no depende de otras funcionalidades",
+            "Como admin quiero generar reporte mensual - usa datos ya existentes"
+          ]
+        },
+        "2": {
+          "label": "Mayormente independiente", 
+          "description": "Requiere dependencias menores que están disponibles",
+          "examples": [
+            "Como usuario quiero transferir dinero - depende de validación de cuenta (ya existe)",
+            "Como comercio quiero procesar pago QR - usa API de pagos (disponible)"
+          ]
+        },
+        "1": {
+          "label": "Parcialmente dependiente",
+          "description": "Requiere algunas dependencias que pueden resolverse en el sprint",
+          "examples": [
+            "Como usuario quiero pagar con nueva tarjeta - requiere integración simple",
+            "Como admin quiero configurar límites - necesita nueva tabla (fácil de crear)"
+          ]
+        },
+        "0": {
+          "label": "Altamente dependiente",
+          "description": "Requiere múltiples dependencias complejas o no disponibles",
+          "examples": [
+            "Como usuario quiero pagar con criptomonedas - requiere nueva arquitectura completa",
+            "Como banco quiero integrar con 10 PSPs - depende de múltiples integraciones complejas"
+          ]
+        }
+      },
+      "tips": [
+        "Pregúntate: ¿Puedo demostrar esta funcionalidad sin esperar nada más?",
+        "Considera usar mocks para dependencias externas",
+        "Divide stories grandes en partes independientes"
+      ]
+    },
+    "negotiable": {
+      "title": "Criterio: Negotiable (Negociable)",
+      "description": "Los detalles de implementación pueden refinarse durante el desarrollo",
+      "scoringGuide": {
+        "3": {
+          "label": "Completamente negociable",
+          "description": "Define el QUÉ claramente, permite flexibilidad en el CÓMO",
+          "examples": [
+            "Como usuario quiero recibir notificaciones - el canal puede decidirse después",
+            "Como admin quiero ver reportes - el formato específico es flexible"
+          ]
+        },
+        "2": {
+          "label": "Mayormente negociable",
+          "description": "Algunos aspectos están fijos, otros pueden ajustarse",
+          "examples": [
+            "Como usuario quiero pagar con tarjeta - el flujo básico está definido, detalles de UI flexibles"
+          ]
+        },
+        "1": {
+          "label": "Parcialmente negociable",
+          "description": "La mayoría de detalles están definidos, poca flexibilidad",
+          "examples": [
+            "Como sistema quiero cumplir PCI DSS - los requisitos son muy específicos"
+          ]
+        },
+        "0": {
+          "label": "No negociable",
+          "description": "Todos los detalles están completamente especificados",
+          "examples": [
+            "Como sistema quiero generar archivo con formato exacto X para entidad Y"
+          ]
+        }
+      },
+      "tips": [
+        "Enfócate en el valor de negocio, no en la implementación técnica",
+        "Deja espacio para que el equipo técnico proponga soluciones",
+        "Define criterios de aceptación claros pero flexibles en el cómo"
+      ]
+    },
+    "valuable": {
+      "title": "Criterio: Valuable (Valioso)",
+      "description": "La user story debe entregar valor tangible al usuario o al negocio",
+      "scoringGuide": {
+        "3": {
+          "label": "Altamente valioso",
+          "description": "Resuelve un problema crítico o genera valor significativo",
+          "examples": [
+            "Como cliente quiero pagar con tarjeta para completar mi compra",
+            "Como admin quiero ver alertas de fraude para prevenir pérdidas"
+          ]
+        },
+        "2": {
+          "label": "Moderadamente valioso",
+          "description": "Mejora la experiencia o eficiencia de manera notable",
+          "examples": [
+            "Como usuario quiero filtrar productos para encontrar lo que busco más rápido",
+            "Como operador quiero exportar reportes para análisis offline"
+          ]
+        },
+        "1": {
+          "label": "Poco valioso",
+          "description": "Agrega conveniencia pero no es esencial",
+          "examples": [
+            "Como usuario quiero cambiar el color del tema para personalizar la interfaz",
+            "Como admin quiero ordenar listas por diferentes campos"
+          ]
+        },
+        "0": {
+          "label": "Sin valor claro",
+          "description": "No se identifica beneficio tangible para usuarios o negocio",
+          "examples": [
+            "Como desarrollador quiero refactorizar código legacy",
+            "Como sistema quiero generar logs detallados"
+          ]
+        }
+      },
+      "tips": [
+        "Pregúntate: ¿Qué problema específico resuelve esto?",
+        "Define métricas de éxito medibles",
+        "Considera el ROI y el impacto en el usuario final"
+      ]
+    },
+    "estimable": {
+      "title": "Criterio: Estimable",
+      "description": "El equipo debe poder estimar el esfuerzo requerido con confianza",
+      "scoringGuide": {
+        "3": {
+          "label": "Fácilmente estimable",
+          "description": "Alcance claro, tecnología conocida, sin incertidumbres",
+          "examples": [
+            "Como usuario quiero ver mi historial de transacciones - CRUD simple",
+            "Como admin quiero agregar un nuevo campo al formulario existente"
+          ]
+        },
+        "2": {
+          "label": "Estimable con investigación",
+          "description": "Requiere análisis técnico pero es factible",
+          "examples": [
+            "Como usuario quiero integrar con API externa conocida",
+            "Como sistema quiero migrar datos de formato A a formato B"
+          ]
+        },
+        "1": {
+          "label": "Difícil de estimar",
+          "description": "Muchas incertidumbres técnicas o de alcance",
+          "examples": [
+            "Como usuario quiero que el sistema sea más rápido",
+            "Como admin quiero integrar con sistema legacy desconocido"
+          ]
+        },
+        "0": {
+          "label": "No estimable",
+          "description": "Demasiadas incógnitas, requiere investigación previa",
+          "examples": [
+            "Como usuario quiero que el sistema use IA para predecir mis necesidades",
+            "Como empresa quiero cumplir con nueva regulación (sin especificar)"
+          ]
+        }
+      },
+      "tips": [
+        "Divide stories complejas en partes más pequeñas",
+        "Crea spikes para investigar incertidumbres técnicas",
+        "Asegúrate de que todos los desarrolladores entiendan los requisitos"
+      ]
+    },
+    "small": {
+      "title": "Criterio: Small (Pequeño)",
+      "description": "La user story debe ser completable dentro de un sprint",
+      "scoringGuide": {
+        "3": {
+          "label": "Muy pequeño",
+          "description": "1-2 días de trabajo, una persona puede completarlo",
+          "examples": [
+            "Como usuario quiero ver mi saldo actual en el dashboard",
+            "Como admin quiero cambiar el texto de un botón"
+          ]
+        },
+        "2": {
+          "label": "Tamaño adecuado",
+          "description": "3-5 días de trabajo, cabe cómodamente en un sprint",
+          "examples": [
+            "Como usuario quiero registrarme con email y contraseña",
+            "Como admin quiero generar reporte mensual de ventas"
+          ]
+        },
+        "1": {
+          "label": "Demasiado grande",
+          "description": "Más de una semana, requiere división",
+          "examples": [
+            "Como usuario quiero un sistema de notificaciones completo",
+            "Como admin quiero un dashboard con múltiples widgets"
+          ]
+        },
+        "0": {
+          "label": "Épica",
+          "description": "Múltiples sprints, debe dividirse en stories más pequeñas",
+          "examples": [
+            "Como usuario quiero un sistema de e-commerce completo",
+            "Como empresa quiero migrar toda la plataforma a la nube"
+          ]
+        }
+      },
+      "tips": [
+        "Si toma más de una semana, divídela en partes más pequeñas",
+        "Busca entregables incrementales de valor",
+        "Considera el principio de 'slice vertically'"
+      ]
+    },
+    "testable": {
+      "title": "Criterio: Testable",
+      "description": "Debe ser posible verificar objetivamente si la story está completa",
+      "scoringGuide": {
+        "3": {
+          "label": "Completamente testable",
+          "description": "Criterios de aceptación claros y medibles",
+          "examples": [
+            "Como usuario quiero login - DADO email válido CUANDO ingreso credenciales ENTONCES accedo al sistema",
+            "Como admin quiero exportar CSV - DADO reporte generado CUANDO hago click en exportar ENTONCES descargo archivo CSV"
+          ]
+        },
+        "2": {
+          "label": "Mayormente testable",
+          "description": "Criterios claros con algunos aspectos subjetivos",
+          "examples": [
+            "Como usuario quiero interfaz intuitiva - con criterios específicos de usabilidad",
+            "Como sistema quiero respuesta rápida - con tiempos de respuesta definidos"
+          ]
+        },
+        "1": {
+          "label": "Parcialmente testable",
+          "description": "Algunos criterios vagos o subjetivos",
+          "examples": [
+            "Como usuario quiero que el sistema sea fácil de usar",
+            "Como admin quiero reportes útiles"
+          ]
+        },
+        "0": {
+          "label": "No testable",
+          "description": "Criterios vagos, subjetivos o imposibles de verificar",
+          "examples": [
+            "Como usuario quiero que el sistema sea mejor",
+            "Como stakeholder quiero que el equipo sea más productivo"
+          ]
+        }
+      },
+      "tips": [
+        "Usa formato Given-When-Then para criterios de aceptación",
+        "Define métricas específicas y medibles",
+        "Asegúrate de que QA pueda crear casos de prueba concretos"
+      ]
+    }
+  },
+  "moscowHelp": {
+    "must": {
+      "title": "MUST Have - Mandatorio",
+      "description": "Sin esto, el sistema NO es viable o NO cumple regulaciones",
+      "examples": {
+        "financial": [
+          "Autenticación de usuarios - sin esto no hay seguridad",
+          "Validación PCI DSS - requerimiento regulatorio",
+          "Procesamiento de pagos core - función principal del sistema",
+          "Encriptación de datos sensibles - obligatorio por ley",
+          "Logging de transacciones - auditoría requerida"
+        ],
+        "integration": [
+          "Conexión con switch de pagos - sin esto no hay transacciones",
+          "Manejo de errores críticos - evita pérdida de dinero",
+          "Logging de auditoría - requerimiento de compliance",
+          "Timeout y retry policies - evita transacciones colgadas",
+          "Monitoreo de salud - detecta fallos críticos"
+        ],
+        "backend": [
+          "Validación de datos críticos - evita corrupción",
+          "Transacciones ACID - integridad de datos",
+          "Backup automático - recuperación ante desastres",
+          "Control de concurrencia - evita condiciones de carrera"
+        ],
+        "frontend": [
+          "Flujos críticos de usuario - completar transacciones",
+          "Manejo de errores de red - no perder trabajo del usuario",
+          "Validación de formularios críticos - evitar datos inválidos"
+        ]
+      },
+      "roleGuidance": {
+        "product-owner": "Enfócate en valor de negocio crítico y regulaciones",
+        "tech-lead": "Considera dependencias técnicas y riesgos arquitecturales",
+        "developer": "Evalúa complejidad técnica y esfuerzo de implementación",
+        "architect": "Analiza impacto en arquitectura y patrones existentes",
+        "analyst": "Revisa procesos de negocio y casos de uso críticos",
+        "scrum-master": "Considera impacto en timeline y dependencias del equipo"
+      }
+    },
+    "should": {
+      "title": "SHOULD Have - Importante",
+      "description": "Importante pero con workaround temporal aceptable",
+      "examples": {
+        "financial": [
+          "Dashboard en tiempo real - se puede consultar manualmente",
+          "Notificaciones automáticas - se pueden enviar manualmente",
+          "Reportes automatizados - se pueden generar bajo demanda",
+          "Reconciliación automática - se puede hacer manual",
+          "Alertas de fraude - se puede monitorear manualmente"
+        ],
+        "integration": [
+          "Monitoreo avanzado - básico es suficiente temporalmente",
+          "Métricas detalladas - métricas básicas disponibles",
+          "Alertas proactivas - monitoreo reactivo funciona",
+          "Documentación automática - se puede documentar manual"
+        ],
+        "backend": [
+          "Optimizaciones de performance - performance actual aceptable",
+          "Cache inteligente - cache básico disponible",
+          "Compresión de datos - funciona sin compresión",
+          "Índices optimizados - índices básicos suficientes"
+        ],
+        "frontend": [
+          "Mejoras de UX significativas - UX actual usable",
+          "Shortcuts de teclado - mouse funciona",
+          "Filtros avanzados - filtros básicos disponibles",
+          "Responsive avanzado - responsive básico funciona"
+        ]
+      },
+      "roleGuidance": {
+        "product-owner": "Evalúa ROI y impacto en métricas de negocio",
+        "tech-lead": "Considera deuda técnica y mantenibilidad",
+        "developer": "Evalúa si mejora significativamente el desarrollo",
+        "architect": "Analiza si mejora la arquitectura a largo plazo",
+        "analyst": "Revisa si optimiza procesos importantes",
+        "scrum-master": "Considera si mejora la velocidad del equipo"
+      }
+    },
+    "could": {
+      "title": "COULD Have - Deseable",
+      "description": "Agrega valor pero no es crítico para el release",
+      "examples": {
+        "financial": [
+          "Temas personalizables - estética no crítica",
+          "Gráficos adicionales - los básicos son suficientes",
+          "Exportación en múltiples formatos - uno es suficiente",
+          "Widgets personalizables - layout fijo funciona"
+        ],
+        "integration": [
+          "Métricas adicionales - las básicas cubren necesidades",
+          "Logs más detallados - nivel actual suficiente",
+          "Documentación automática - manual disponible",
+          "Versionado automático - se puede hacer manual"
+        ],
+        "backend": [
+          "Optimizaciones menores - performance actual aceptable",
+          "Refactoring no crítico - código actual mantenible",
+          "Mejoras de código - funcionalidad no afectada",
+          "Herramientas de desarrollo - las actuales funcionan"
+        ],
+        "frontend": [
+          "Animaciones - funcionalidad no afectada",
+          "Mejoras estéticas - interfaz actual usable",
+          "Funcionalidades de conveniencia - no impactan core",
+          "Personalización avanzada - configuración básica suficiente"
+        ]
+      },
+      "roleGuidance": {
+        "product-owner": "Considera solo si hay tiempo y recursos extra",
+        "tech-lead": "Evalúa si aporta a objetivos técnicos a largo plazo",
+        "developer": "Considera si es interesante técnicamente pero no prioritario",
+        "architect": "Evalúa si mejora la arquitectura sin ser crítico",
+        "analyst": "Revisa si optimiza procesos secundarios",
+        "scrum-master": "Considera solo si no afecta objetivos del sprint"
+      }
+    },
+    "wont": {
+      "title": "WON'T Have - Fuera de Alcance",
+      "description": "Explícitamente fuera del alcance actual",
+      "examples": {
+        "general": [
+          "Funcionalidades experimentales - no probadas",
+          "Integraciones con sistemas futuros - no disponibles",
+          "Tecnologías bleeding-edge - riesgo alto",
+          "Características para mercados no objetivo",
+          "Features que requieren recursos no disponibles"
+        ]
+      },
+      "roleGuidance": {
+        "product-owner": "Documenta para futuras releases, no para el alcance actual",
+        "tech-lead": "Considera para roadmap técnico futuro",
+        "developer": "Puede ser interesante pero no para este ciclo",
+        "architect": "Evalúa para evolución arquitectural futura",
+        "analyst": "Documenta como requisito futuro potencial",
+        "scrum-master": "Mantén fuera del backlog actual"
+      }
+    }
+  },
+  "roleSpecificGuidance": {
+    "product-owner": {
+      "investFocus": "Valor de negocio, ROI, alineación estratégica",
+      "moscowFocus": "Impacto en métricas clave, regulaciones, competitividad",
+      "keyQuestions": [
+        "¿Cómo impacta los OKRs del producto?",
+        "¿Qué métricas mejora?",
+        "¿Los stakeholders lo priorizan?",
+        "¿Hay evidencia de demanda?"
+      ]
+    },
+    "tech-lead": {
+      "investFocus": "Factibilidad técnica, riesgos, capacidad del equipo",
+      "moscowFocus": "Dependencias técnicas, deuda técnica, mantenibilidad",
+      "keyQuestions": [
+        "¿El equipo tiene las habilidades?",
+        "¿Qué riesgos técnicos existen?",
+        "¿Cómo afecta la arquitectura?",
+        "¿Puede paralelizarse el trabajo?"
+      ]
+    },
+    "developer": {
+      "investFocus": "Complejidad de implementación, herramientas, testing",
+      "moscowFocus": "Esfuerzo de desarrollo, mantenibilidad, calidad técnica",
+      "keyQuestions": [
+        "¿Conozco las tecnologías necesarias?",
+        "¿Puedo estimar el esfuerzo?",
+        "¿Cómo lo voy a testear?",
+        "¿Qué dependencias técnicas tiene?"
+      ]
+    },
+    "architect": {
+      "investFocus": "Impacto arquitectural, patrones, escalabilidad",
+      "moscowFocus": "Coherencia arquitectural, estándares, evolución",
+      "keyQuestions": [
+        "¿Impacta la arquitectura existente?",
+        "¿Introduce nuevos patrones?",
+        "¿Es escalable la solución?",
+        "¿Mantiene coherencia arquitectural?"
+      ]
+    },
+    "analyst": {
+      "investFocus": "Completitud de requisitos, casos de uso, procesos",
+      "moscowFocus": "Procesos de negocio, reglas, casos edge",
+      "keyQuestions": [
+        "¿Los requisitos están completos?",
+        "¿Los procesos están definidos?",
+        "¿Los casos de uso cubren todo?",
+        "¿Las reglas de negocio son claras?"
+      ]
+    },
+    "scrum-master": {
+      "investFocus": "Tamaño, dependencias, impacto en el equipo",
+      "moscowFocus": "Timeline, riesgos de entrega, coordinación",
+      "keyQuestions": [
+        "¿Cabe en un sprint?",
+        "¿Bloquea a otros miembros?",
+        "¿Puede demostrarse incrementalmente?",
+        "¿Qué riesgos tiene para la entrega?"
+      ]
+    }
+  }
+}

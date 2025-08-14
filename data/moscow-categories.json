@@ -1,0 +1,38 @@
+{
+  "categories": [
+    {
+      "id": "must",
+      "name": "MUST Have",
+      "description": "Sin esto, el sistema NO es viable",
+      "color": "#dc3545",
+      "icon": "exclamation-triangle"
+    },
+    {
+      "id": "should", 
+      "name": "SHOULD Have",
+      "description": "Importante pero con workaround temporal aceptable",
+      "color": "#fd7e14",
+      "icon": "star"
+    },
+    {
+      "id": "could",
+      "name": "COULD Have", 
+      "description": "Agrega valor pero no es crítico para el release",
+      "color": "#20c997",
+      "icon": "plus-circle"
+    },
+    {
+      "id": "wont",
+      "name": "WON'T Have",
+      "description": "Explícitamente fuera del alcance actual", 
+      "color": "#6c757d",
+      "icon": "minus-circle"
+    }
+  ],
+  "distributionTarget": {
+    "must": 60,
+    "should": 30, 
+    "could": 10,
+    "wont": 0
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sin Charts - Sistema INVEST + MoSCoW</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
+    <link href="css/components.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-4">
+        <h1>Test del Sistema (Sin Chart.js)</h1>
+        
+        <div class="alert alert-info">
+            <h4><i class="bi bi-info-circle me-2"></i>Test de Compatibilidad</h4>
+            <p>Esta versión excluye Chart.js para probar la funcionalidad core del sistema.</p>
+            <p><strong>Usa un servidor HTTP para probar:</strong></p>
+            <ul>
+                <li><code>python -m http.server 8000</code></li>
+                <li>Luego abre: <code>http://localhost:8000/test-no-charts.html</code></li>
+            </ul>
+        </div>
+        
+        <div id="test-results"></div>
+        
+        <div class="mt-4">
+            <button class="btn btn-primary" onclick="testSystem()">
+                <i class="bi bi-play-fill me-2"></i>
+                Probar Sistema
+            </button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script type="module">
+        const results = document.getElementById('test-results');
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'}`;
+            div.innerHTML = `<i class="bi bi-${type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : 'info-circle'} me-2"></i>${message}`;
+            results.appendChild(div);
+        }
+        
+        window.testSystem = async function() {
+            results.innerHTML = '';
+            addResult('🚀 Iniciando tests del sistema...', 'info');
+            
+            try {
+                // Test 1: Import modules
+                const { DataManager } = await import('./js/data-manager.js');
+                addResult('✅ DataManager importado correctamente', 'success');
+                
+                const { EvaluationEngine } = await import('./js/evaluation-engine.js');
+                addResult('✅ EvaluationEngine importado correctamente', 'success');
+                
+                const { UIManager } = await import('./js/ui-manager.js');
+                addResult('✅ UIManager importado correctamente', 'success');
+                
+                const { ChartManager } = await import('./js/chart-manager.js');
+                addResult('✅ ChartManager importado correctamente', 'success');
+                
+                // Test 2: Create instances
+                const dataManager = new DataManager();
+                addResult('✅ DataManager instanciado', 'success');
+                
+                const evaluationEngine = new EvaluationEngine(dataManager);
+                addResult('✅ EvaluationEngine instanciado', 'success');
+                
+                const chartManager = new ChartManager();
+                addResult('✅ ChartManager instanciado', 'success');
+                
+                const uiManager = new UIManager(dataManager, evaluationEngine, chartManager);
+                addResult('✅ UIManager instanciado', 'success');
+                
+                // Test 3: Load configurations
+                await dataManager.loadConfigurations();
+                addResult('✅ Configuraciones cargadas', 'success');
+                
+                // Test 4: Test evaluation engine
+                const testResponses = {
+                    independent: 3,
+                    negotiable: 2,
+                    valuable: 3,
+                    estimable: 2,
+                    small: 1,
+                    testable: 3
+                };
+                
+                const result = evaluationEngine.calculateINVESTScore(testResponses, 'financial', 'developer');
+                addResult(`✅ Cálculo INVEST: ${result.total}/${result.maxPossible} puntos (${result.percentage}%)`, 'success');
+                addResult(`📊 Estado: ${result.status}`, 'info');
+                
+                // Test 5: Test Chart.js availability
+                if (chartManager.isChartJSAvailable()) {
+                    addResult('⚠️ Chart.js está disponible (no debería estar en este test)', 'error');
+                } else {
+                    addResult('✅ Chart.js no disponible (correcto para este test)', 'success');
+                }
+                
+                // Test 6: Save evaluation
+                const evaluation = {
+                    type: 'invest',
+                    evaluator: { role: 'developer' },
+                    context: 'financial',
+                    userStory: { 
+                        title: 'Test Story',
+                        description: 'Como desarrollador, quiero probar el sistema, para verificar que funciona' 
+                    },
+                    responses: testResponses,
+                    results: { investScore: result }
+                };
+                
+                dataManager.saveEvaluation(evaluation);
+                addResult('✅ Evaluación guardada en localStorage', 'success');
+                
+                const evaluations = dataManager.getEvaluations();
+                addResult(`📊 Total evaluaciones guardadas: ${evaluations.length}`, 'info');
+                
+                addResult('🎉 Todos los tests pasaron correctamente!', 'success');
+                
+            } catch (error) {
+                addResult(`❌ Error: ${error.message}`, 'error');
+                console.error('Test error:', error);
+            }
+        };
+        
+        // Auto-run test
+        setTimeout(() => {
+            window.testSystem();
+        }, 1000);
+    </script>
+</body>
+</html>

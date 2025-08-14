@@ -1,0 +1,239 @@
+{
+  "criteria": [
+    {
+      "id": "independent",
+      "name": "Independent",
+      "description": "La story puede desarrollarse sin depender de otras",
+      "detailedDescription": "Una user story independiente puede ser desarrollada, implementada y probada sin requerir que otras stories estén completadas primero. Esto permite flexibilidad en la planificación y reduce riesgos de bloqueos.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "technical",
+      "keyIndicators": [
+        "Sin dependencias críticas",
+        "APIs necesarias disponibles",
+        "Datos requeridos accesibles",
+        "Puede testearse aisladamente"
+      ]
+    },
+    {
+      "id": "negotiable", 
+      "name": "Negotiable",
+      "description": "Los detalles pueden refinarse durante el sprint",
+      "detailedDescription": "Una story negociable define claramente el QUÉ (objetivo de negocio) pero permite flexibilidad en el CÓMO (implementación técnica). Esto facilita la colaboración y permite optimizaciones durante el desarrollo.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "process",
+      "keyIndicators": [
+        "Objetivo claro, métodos flexibles",
+        "Criterios de negocio, no técnicos",
+        "Espacio para propuestas del equipo",
+        "Detalles refinables durante desarrollo"
+      ]
+    },
+    {
+      "id": "valuable",
+      "name": "Valuable", 
+      "description": "Entrega valor tangible al usuario o negocio",
+      "detailedDescription": "Una story valiosa resuelve un problema real del usuario o genera beneficio medible para el negocio. El valor debe ser claro y justificable, preferiblemente con métricas específicas.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "business",
+      "keyIndicators": [
+        "Resuelve problema real",
+        "Beneficio medible",
+        "Alineado con objetivos",
+        "ROI positivo"
+      ]
+    },
+    {
+      "id": "estimable",
+      "name": "Estimable",
+      "description": "El equipo puede estimar el esfuerzo con confianza", 
+      "detailedDescription": "Una story estimable tiene alcance claro, tecnología conocida y suficiente información para que el equipo pueda calcular el esfuerzo requerido con confianza razonable.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "technical",
+      "keyIndicators": [
+        "Alcance bien definido",
+        "Tecnología conocida",
+        "Complejidad clara",
+        "Riesgos identificados"
+      ]
+    },
+    {
+      "id": "small",
+      "name": "Small",
+      "description": "Completable dentro de un sprint",
+      "detailedDescription": "Una story pequeña puede ser completada por una persona en pocos días y cabe cómodamente en un sprint. Si es muy grande, debe dividirse en stories más pequeñas que entreguen valor incremental.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "process",
+      "keyIndicators": [
+        "Completable en días, no semanas",
+        "Una persona puede hacerla",
+        "Cabe en un sprint",
+        "Entrega valor incremental"
+      ]
+    },
+    {
+      "id": "testable",
+      "name": "Testable", 
+      "description": "Se puede verificar objetivamente si está completa",
+      "detailedDescription": "Una story testeable tiene criterios de aceptación claros y medibles que permiten verificar objetivamente si está completa. Los criterios deben ser específicos y no ambiguos.",
+      "maxScore": 3,
+      "weight": 1.0,
+      "category": "quality",
+      "keyIndicators": [
+        "Criterios de aceptación claros",
+        "Verificación objetiva posible",
+        "Casos de prueba definibles",
+        "Métricas de éxito específicas"
+      ]
+    }
+  ],
+  "scoreThresholds": {
+    "ready": {
+      "minScore": 16,
+      "percentage": 85,
+      "label": "Lista para Desarrollo",
+      "description": "La story cumple todos los criterios INVEST y está lista para incluir en el sprint",
+      "color": "#10b981",
+      "recommendations": [
+        "Proceder con la implementación",
+        "Incluir en sprint planning",
+        "Asignar a desarrollador disponible"
+      ]
+    },
+    "needsRefinement": {
+      "minScore": 12,
+      "percentage": 65,
+      "label": "Necesita Refinamiento",
+      "description": "La story tiene potencial pero requiere mejoras en algunos criterios",
+      "color": "#f59e0b",
+      "recommendations": [
+        "Programar sesión de refinamiento",
+        "Mejorar criterios deficientes",
+        "Re-evaluar después de cambios"
+      ]
+    },
+    "needsRewrite": {
+      "minScore": 0,
+      "percentage": 0,
+      "label": "Necesita Reescritura",
+      "description": "La story no cumple criterios básicos y debe ser reescrita",
+      "color": "#ef4444",
+      "recommendations": [
+        "Reescribir completamente la story",
+        "Clarificar objetivos de negocio",
+        "Dividir en stories más pequeñas",
+        "Consultar con stakeholders"
+      ]
+    }
+  },
+  "contextualWeights": {
+    "financial": {
+      "independent": 1.2,
+      "negotiable": 0.8,
+      "valuable": 1.1,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.3
+    },
+    "integration": {
+      "independent": 1.3,
+      "negotiable": 1.0,
+      "valuable": 1.0,
+      "estimable": 0.9,
+      "small": 1.1,
+      "testable": 1.2
+    },
+    "frontend": {
+      "independent": 1.0,
+      "negotiable": 1.2,
+      "valuable": 1.1,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "backend": {
+      "independent": 1.1,
+      "negotiable": 0.9,
+      "valuable": 1.0,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.1
+    }
+  },
+  "roleWeights": {
+    "product-owner": {
+      "independent": 0.9,
+      "negotiable": 1.2,
+      "valuable": 1.3,
+      "estimable": 0.8,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "tech-lead": {
+      "independent": 1.2,
+      "negotiable": 1.0,
+      "valuable": 0.9,
+      "estimable": 1.3,
+      "small": 1.1,
+      "testable": 1.1
+    },
+    "developer": {
+      "independent": 1.1,
+      "negotiable": 1.0,
+      "valuable": 0.8,
+      "estimable": 1.2,
+      "small": 1.3,
+      "testable": 1.2
+    },
+    "architect": {
+      "independent": 1.3,
+      "negotiable": 0.9,
+      "valuable": 0.9,
+      "estimable": 1.1,
+      "small": 1.0,
+      "testable": 1.0
+    },
+    "analyst": {
+      "independent": 1.0,
+      "negotiable": 1.1,
+      "valuable": 1.2,
+      "estimable": 1.0,
+      "small": 1.0,
+      "testable": 1.1
+    },
+    "scrum-master": {
+      "independent": 1.0,
+      "negotiable": 1.0,
+      "valuable": 1.0,
+      "estimable": 1.0,
+      "small": 1.2,
+      "testable": 1.0
+    }
+  },
+  "scoringLevels": {
+    "0": {
+      "label": "No cumple",
+      "description": "No satisface el criterio",
+      "color": "#ef4444"
+    },
+    "1": {
+      "label": "Parcial",
+      "description": "Cumple parcialmente",
+      "color": "#f59e0b"
+    },
+    "2": {
+      "label": "Bueno",
+      "description": "Cumple satisfactoriamente",
+      "color": "#06b6d4"
+    },
+    "3": {
+      "label": "Excelente",
+      "description": "Cumple completamente",
+      "color": "#10b981"
+    }
+  }
+}

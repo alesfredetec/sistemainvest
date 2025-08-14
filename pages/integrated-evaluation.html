@@ -1,0 +1,487 @@
+<!-- Evaluación Integrada INVEST + MoSCoW -->
+<div class="integrated-evaluation-container">
+    <!-- Header con Progress -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-icon">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="page-info">
+                <h1 class="page-title">Evaluación Integrada</h1>
+                <p class="page-subtitle">Análisis completo usando frameworks INVEST + MoSCoW para sistemas financieros</p>
+            </div>
+        </div>
+        <div class="page-progress">
+            <div class="progress-info">
+                <span class="progress-label">Progreso de Evaluación</span>
+                <span class="progress-percentage" id="overall-progress">0%</span>
+            </div>
+            <div class="progress-modern">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wizard Steps -->
+    <div class="evaluation-wizard">
+        <div class="wizard-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Información Básica</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Priorización MoSCoW</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Evaluación INVEST</div>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Análisis Integrado</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 1: Información Básica -->
+    <div class="wizard-content" id="step-1">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Información del Requisito
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="basic-info-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Rol del Evaluador</label>
+                                    <select class="form-select" id="evaluator-role" required>
+                                        <option value="">Selecciona tu rol</option>
+                                        <option value="product-owner">Product Owner</option>
+                                        <option value="tech-lead">Tech Lead</option>
+                                        <option value="developer">Developer</option>
+                                        <option value="architect">Architect</option>
+                                        <option value="analyst">Business Analyst</option>
+                                        <option value="scrum-master">Scrum Master</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Contexto del Sistema</label>
+                                    <select class="form-select" id="system-context" required>
+                                        <option value="">Selecciona contexto</option>
+                                        <option value="financial">Sistema Financiero</option>
+                                        <option value="integration">Integración</option>
+                                        <option value="frontend">Frontend/UI</option>
+                                        <option value="backend">Backend/API</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">User Story / Requisito</label>
+                                <textarea class="form-control" id="user-story" rows="4" 
+                                          placeholder="Como [rol], quiero [funcionalidad], para [beneficio]..." required></textarea>
+                                <div class="form-text">
+                                    Describe el requisito usando el formato estándar de user story
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Criterios de Aceptación</label>
+                                <textarea class="form-control" id="acceptance-criteria" rows="6"
+                                          placeholder="GIVEN [contexto inicial]&#10;WHEN [acción del usuario]&#10;THEN [resultado esperado]&#10;&#10;GIVEN..."></textarea>
+                                <div class="form-text">
+                                    Usa formato Given-When-Then para criterios medibles
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Valor de Negocio Estimado</label>
+                                    <select class="form-select" id="business-value">
+                                        <option value="">Selecciona nivel</option>
+                                        <option value="critical">Crítico - Core del negocio</option>
+                                        <option value="high">Alto - Impacto significativo</option>
+                                        <option value="medium">Medio - Mejora importante</option>
+                                        <option value="low">Bajo - Nice to have</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Complejidad Técnica</label>
+                                    <select class="form-select" id="technical-complexity">
+                                        <option value="">Selecciona complejidad</option>
+                                        <option value="simple">Simple - Tecnología conocida</option>
+                                        <option value="medium">Media - Algunos desafíos</option>
+                                        <option value="complex">Compleja - Múltiples incertidumbres</option>
+                                        <option value="unknown">Desconocida - Requiere investigación</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-lightbulb me-2"></i>
+                            Guía Contextual
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="contextual-guidance">
+                            <p class="text-muted">Selecciona tu rol y contexto para recibir guía específica.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Validación Rápida
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="quick-validation">
+                            <div class="validation-item">
+                                <i class="bi bi-circle text-muted"></i>
+                                <span>User story completa</span>
+                            </div>
+                            <div class="validation-item">
+                                <i class="bi bi-circle text-muted"></i>
+                                <span>Criterios de aceptación</span>
+                            </div>
+                            <div class="validation-item">
+                                <i class="bi bi-circle text-muted"></i>
+                                <span>Contexto definido</span>
+                            </div>
+                            <div class="validation-item">
+                                <i class="bi bi-circle text-muted"></i>
+                                <span>Valor de negocio claro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: Priorización MoSCoW -->
+    <div class="wizard-content d-none" id="step-2">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-sort-numeric-down me-2"></i>
+                            Clasificación MoSCoW
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="moscow-categories">
+                            <div class="row">
+                                <div class="col-md-6 col-lg-3 mb-3">
+                                    <div class="moscow-card must-card" data-category="must">
+                                        <div class="moscow-header">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            <h6>MUST Have</h6>
+                                        </div>
+                                        <p>Sin esto, el sistema NO es viable</p>
+                                        <div class="moscow-questions" id="must-questions"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-3">
+                                    <div class="moscow-card should-card" data-category="should">
+                                        <div class="moscow-header">
+                                            <i class="bi bi-star-fill"></i>
+                                            <h6>SHOULD Have</h6>
+                                        </div>
+                                        <p>Importante pero con workaround aceptable</p>
+                                        <div class="moscow-questions" id="should-questions"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-3">
+                                    <div class="moscow-card could-card" data-category="could">
+                                        <div class="moscow-header">
+                                            <i class="bi bi-plus-circle-fill"></i>
+                                            <h6>COULD Have</h6>
+                                        </div>
+                                        <p>Agrega valor pero no es crítico</p>
+                                        <div class="moscow-questions" id="could-questions"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-3">
+                                    <div class="moscow-card wont-card" data-category="wont">
+                                        <div class="moscow-header">
+                                            <i class="bi bi-minus-circle-fill"></i>
+                                            <h6>WON'T Have</h6>
+                                        </div>
+                                        <p>Fuera del alcance actual</p>
+                                        <div class="moscow-questions" id="wont-questions"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="moscow-results mt-4">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="classification-result">
+                                        <h6>Clasificación Sugerida:</h6>
+                                        <div class="classification-badge" id="suggested-classification">
+                                            Responde las preguntas para obtener sugerencia
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="confidence-indicator">
+                                        <h6>Nivel de Confianza:</h6>
+                                        <div class="progress">
+                                            <div class="progress-bar" id="confidence-bar" style="width: 0%">0%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3: Evaluación INVEST -->
+    <div class="wizard-content d-none" id="step-3">
+        <div class="row">
+            <div class="col-lg-8">
+                <div id="invest-criteria-container">
+                    <!-- INVEST criteria cards will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card sticky-top">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Score INVEST
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="score-display" id="invest-score-display">
+                            <div class="score-number">0</div>
+                            <div class="score-label">de 18 puntos</div>
+                        </div>
+                        
+                        <div class="criteria-breakdown" id="criteria-breakdown">
+                            <div class="criterion-score" data-criterion="independent">
+                                <span class="criterion-name">Independent</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                            <div class="criterion-score" data-criterion="negotiable">
+                                <span class="criterion-name">Negotiable</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                            <div class="criterion-score" data-criterion="valuable">
+                                <span class="criterion-name">Valuable</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                            <div class="criterion-score" data-criterion="estimable">
+                                <span class="criterion-name">Estimable</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                            <div class="criterion-score" data-criterion="small">
+                                <span class="criterion-name">Small</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                            <div class="criterion-score" data-criterion="testable">
+                                <span class="criterion-name">Testable</span>
+                                <span class="criterion-points">0/3</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <div class="readiness-indicator" id="readiness-indicator">
+                                <span class="readiness-label">Estado:</span>
+                                <span class="readiness-status">Evaluando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: Análisis Integrado -->
+    <div class="wizard-content d-none" id="step-4">
+        <div class="row">
+            <!-- Matriz de Evaluación -->
+            <div class="col-12 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-grid-3x3-gap me-2"></i>
+                            Matriz de Evaluación Integrada
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="evaluation-matrix" id="evaluation-matrix">
+                            <!-- Matrix will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resultados y Visualizaciones -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-pie-chart me-2"></i>
+                            Distribución MoSCoW
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="moscow-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-radar me-2"></i>
+                            Radar INVEST
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="invest-radar-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inconsistencias -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Inconsistencias Detectadas
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="inconsistencies-list">
+                            <!-- Inconsistencies will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recomendaciones -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="bi bi-lightbulb me-2"></i>
+                            Recomendaciones
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="recommendations-list">
+                            <!-- Recommendations will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score Final -->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-trophy me-2"></i>
+                            Resultado Final
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="final-results" id="final-results">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="result-metric">
+                                        <div class="metric-value" id="final-invest-score">0</div>
+                                        <div class="metric-label">Score INVEST</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="result-metric">
+                                        <div class="metric-value" id="final-moscow-category">-</div>
+                                        <div class="metric-label">Categoría MoSCoW</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="result-metric">
+                                        <div class="metric-value" id="final-readiness-score">0%</div>
+                                        <div class="metric-label">Preparación</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="result-metric">
+                                        <div class="metric-value" id="final-priority">-</div>
+                                        <div class="metric-label">Prioridad</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="next-steps mt-4">
+                                <h6>Próximos Pasos:</h6>
+                                <ul id="next-steps-list">
+                                    <!-- Next steps will be populated by JavaScript -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="wizard-navigation">
+        <button type="button" class="btn btn-secondary" id="prev-btn" disabled>
+            <i class="bi bi-arrow-left me-2"></i>Anterior
+        </button>
+        <button type="button" class="btn btn-primary" id="next-btn">
+            Siguiente<i class="bi bi-arrow-right ms-2"></i>
+        </button>
+        <button type="button" class="btn btn-success d-none" id="save-btn">
+            <i class="bi bi-check-circle me-2"></i>Guardar Evaluación
+        </button>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal fade" id="help-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ayuda Contextual</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="help-content">
+                <!-- Help content will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
